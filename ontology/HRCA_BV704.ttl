@@ -1,0 +1,2419 @@
+# HRCA | BV704 ball-valve assembly
+# Self-contained OWL ontology and SWRL rules. UTF-8. Weight: g. Width and reach: mm. Time: s.
+@prefix hrca: <http://zzq/hrca#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix swrl: <http://www.w3.org/2003/11/swrl#> .
+@prefix swrlb: <http://www.w3.org/2003/11/swrlb#> .
+
+# Ontology
+# ----------------------------------------------------------------------
+
+<http://zzq/hrca> a owl:Ontology ;
+    rdfs:label "Human–robot collaborative assembly | BV704 ball valve"@en ;
+    rdfs:comment "Assembly ontology and initial case facts. Units: g, mm, s. Task-scoped actions are instantiated before reasoning. R1–R37 encode the manuscript rules. Configured assistance options are recorded separately from general action capability."@en ;
+    owl:versionInfo "BV704 assembly scheduling" .
+
+
+# Classes
+# ----------------------------------------------------------------------
+
+hrca:Product a owl:Class ;
+    rdfs:label "Product"@en ;
+    rdfs:comment "A product to assemble."@en .
+
+hrca:Component a owl:Class ;
+    rdfs:label "Component"@en ;
+    rdfs:comment "A part, feature or contextual reference in an assembly operation. Only hasComponent denotes membership of the product."@en .
+
+hrca:Job a owl:Class ;
+    rdfs:label "Job"@en ;
+    rdfs:comment "The assembly objective for a product."@en .
+
+hrca:Task a owl:Class ;
+    rdfs:label "Task"@en ;
+    rdfs:comment "An assembly operation assigned and sequenced as one scheduling unit."@en .
+
+hrca:KeyAction a owl:Class ;
+    rdfs:label "Key Action"@en ;
+    rdfs:comment "The principal operation of a task."@en .
+
+hrca:Tool a owl:Class ;
+    rdfs:label "Tool"@en ;
+    rdfs:comment "A required tool or the explicit no-tool marker."@en .
+
+hrca:TargetRelation a owl:Class ;
+    rdfs:label "Target Relation"@en ;
+    rdfs:comment "The spatial relation specified for an operation."@en .
+
+hrca:Agent a owl:Class ;
+    rdfs:label "Agent"@en ;
+    rdfs:comment "An entity that can execute assembly tasks."@en .
+
+hrca:Human a owl:Class ;
+    rdfs:label "Human"@en ;
+    rdfs:comment "A human operator."@en ;
+    rdfs:subClassOf hrca:Agent .
+
+hrca:Robot a owl:Class ;
+    rdfs:label "Robot"@en ;
+    rdfs:comment "A robot that may perform whole tasks or support a human."@en ;
+    rdfs:subClassOf hrca:Agent .
+
+hrca:Skill a owl:Class ;
+    rdfs:label "Skill"@en ;
+    rdfs:comment "An operation an agent can perform."@en .
+
+hrca:StatusLevel a owl:Class ;
+    rdfs:label "Status Level"@en ;
+    rdfs:comment "A qualitative state used in eligibility reasoning."@en .
+
+hrca:HumanPosture a owl:Class ;
+    rdfs:label "Human Posture"@en ;
+    rdfs:comment "An observation of posture risk."@en .
+
+hrca:HumanFatigueLevel a owl:Class ;
+    rdfs:label "Human Fatigue Level"@en ;
+    rdfs:comment "A fatigue category used in human status reasoning."@en .
+
+hrca:ActionTemplate a owl:Class ;
+    rdfs:label "Action Template"@en ;
+    rdfs:comment "A reusable task decomposition associated with a key action."@en .
+
+hrca:Action a owl:Class ;
+    rdfs:label "Action"@en ;
+    rdfs:comment "A step within one particular task."@en .
+
+hrca:TemplateStep a owl:Class ;
+    rdfs:label "Template Step"@en ;
+    rdfs:comment "A position and skill in a reusable action template."@en .
+
+hrca:ComponentFeature a owl:Class ;
+    rdfs:label "Component Feature"@en ;
+    rdfs:comment "A task-specific target on a physical component."@en ;
+    rdfs:subClassOf hrca:Component .
+
+
+# Object properties
+# ----------------------------------------------------------------------
+
+hrca:hasComponent a owl:ObjectProperty ;
+    rdfs:label "has Component"@en ;
+    rdfs:domain hrca:Product ;
+    rdfs:range hrca:Component .
+
+hrca:hasProduct a owl:ObjectProperty ;
+    rdfs:label "has Product"@en ;
+    rdfs:domain hrca:Job ;
+    rdfs:range hrca:Product .
+
+hrca:hasTask a owl:ObjectProperty ;
+    rdfs:label "has Task"@en ;
+    rdfs:domain hrca:Job ;
+    rdfs:range hrca:Task .
+
+hrca:hasTaskForComponent a owl:ObjectProperty ;
+    rdfs:label "has Task For Component"@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range hrca:Task .
+
+hrca:featureOf a owl:ObjectProperty ;
+    rdfs:label "feature Of"@en ;
+    rdfs:domain hrca:ComponentFeature ;
+    rdfs:range hrca:Component .
+
+hrca:hasComponentKeyAction a owl:ObjectProperty ;
+    rdfs:label "has Component Key Action"@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range hrca:KeyAction .
+
+hrca:hasComponentTargetRelation a owl:ObjectProperty ;
+    rdfs:label "has Component Target Relation"@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range hrca:TargetRelation .
+
+hrca:hasComponentReferenceComponent a owl:ObjectProperty ;
+    rdfs:label "has Component Reference Component"@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range hrca:Component .
+
+hrca:hasComponentTool a owl:ObjectProperty ;
+    rdfs:label "has Component Tool"@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range hrca:Tool .
+
+hrca:hasTaskTargetComponent a owl:ObjectProperty ;
+    rdfs:label "has Task Target Component"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Component .
+
+hrca:hasTaskKeyAction a owl:ObjectProperty ;
+    rdfs:label "has Task Key Action"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:KeyAction .
+
+hrca:hasTaskTargetRelation a owl:ObjectProperty ;
+    rdfs:label "has Task Target Relation"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:TargetRelation .
+
+hrca:hasTaskReferenceComponent a owl:ObjectProperty ;
+    rdfs:label "has Task Reference Component"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Component .
+
+hrca:hasTaskTool a owl:ObjectProperty ;
+    rdfs:label "has Task Tool"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Tool .
+
+hrca:hasSkill a owl:ObjectProperty ;
+    rdfs:label "has Skill"@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range hrca:Skill .
+
+hrca:hasKeyActionSkill a owl:ObjectProperty ;
+    rdfs:label "has Key Action Skill"@en ;
+    rdfs:domain hrca:KeyAction ;
+    rdfs:range hrca:Skill .
+
+hrca:hasPosture a owl:ObjectProperty ;
+    rdfs:label "has Posture"@en ;
+    rdfs:domain hrca:Human ;
+    rdfs:range hrca:HumanPosture .
+
+hrca:hasHumanStatus a owl:ObjectProperty ;
+    rdfs:label "has Human Status"@en ;
+    rdfs:domain hrca:Human ;
+    rdfs:range hrca:StatusLevel .
+
+hrca:hasFatigueLevel a owl:ObjectProperty ;
+    rdfs:label "has Fatigue Level"@en ;
+    rdfs:domain hrca:Human ;
+    rdfs:range hrca:HumanFatigueLevel .
+
+hrca:hasFatigueStatus a owl:ObjectProperty ;
+    rdfs:label "has Fatigue Status"@en ;
+    rdfs:domain hrca:Human ;
+    rdfs:range hrca:StatusLevel .
+
+hrca:hasPostureRiskStatus a owl:ObjectProperty ;
+    rdfs:label "has Posture Risk Status"@en ;
+    rdfs:domain hrca:Human ;
+    rdfs:range hrca:StatusLevel .
+
+hrca:requiresTaskSkill a owl:ObjectProperty ;
+    rdfs:label "requires Task Skill"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Skill .
+
+hrca:hasReachableByAgent a owl:ObjectProperty ;
+    rdfs:label "has Reachable By Agent"@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range hrca:Agent .
+
+hrca:hasStaticCapability a owl:ObjectProperty ;
+    rdfs:label "has Static Capability"@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range hrca:Task .
+
+hrca:hasDynamicCapability a owl:ObjectProperty ;
+    rdfs:label "has Dynamic Capability"@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range hrca:Task .
+
+hrca:canPerformTask a owl:ObjectProperty ;
+    rdfs:label "can Perform Task"@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range hrca:Task .
+
+hrca:hasKeyAction a owl:ObjectProperty ;
+    rdfs:label "has Key Action"@en ;
+    rdfs:domain hrca:ActionTemplate ;
+    rdfs:range hrca:KeyAction .
+
+hrca:hasActionTemplate a owl:ObjectProperty ;
+    rdfs:label "has Action Template"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:ActionTemplate .
+
+hrca:hasTemplateStep a owl:ObjectProperty ;
+    rdfs:label "has Template Step"@en ;
+    rdfs:domain hrca:ActionTemplate ;
+    rdfs:range hrca:TemplateStep .
+
+hrca:hasStepSkill a owl:ObjectProperty ;
+    rdfs:label "has Step Skill"@en ;
+    rdfs:domain hrca:TemplateStep ;
+    rdfs:range hrca:Skill .
+
+hrca:hasAction a owl:ObjectProperty ;
+    rdfs:label "has Action"@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Action .
+
+hrca:instantiatesStep a owl:ObjectProperty ;
+    rdfs:label "instantiates Step"@en ;
+    rdfs:domain hrca:Action ;
+    rdfs:range hrca:TemplateStep .
+
+hrca:requiresActionSkill a owl:ObjectProperty ;
+    rdfs:label "requires Action Skill"@en ;
+    rdfs:domain hrca:Action ;
+    rdfs:range hrca:Skill .
+
+hrca:precedesTask a owl:ObjectProperty ;
+    rdfs:label "precedes Task"@en ;
+    rdfs:comment "An edge in the supplied assembly dependency graph. Redundant edges are preserved."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Task .
+
+hrca:precedesAction a owl:ObjectProperty ;
+    rdfs:label "precedes Action"@en ;
+    rdfs:comment "Next action in this task only."@en ;
+    rdfs:domain hrca:Action ;
+    rdfs:range hrca:Action .
+
+hrca:canPerformAction a owl:ObjectProperty ;
+    rdfs:label "can Perform Action"@en ;
+    rdfs:comment "Action-level capability inferred by R37. A separate case input marks which actions are offered to the scheduler."@en ;
+    rdfs:domain hrca:Robot ;
+    rdfs:range hrca:Action .
+
+hrca:hasAssistanceOption a owl:ObjectProperty ;
+    rdfs:label "has Assistance Option"@en ;
+    rdfs:comment "Action listed in the BV704 scheduling inputs for a human assignment. Not a selection or an execution log."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Action .
+
+hrca:hasCandidateAgent a owl:ObjectProperty ;
+    rdfs:label "has Candidate Agent"@en ;
+    rdfs:comment "Candidate set reported by the BV704 input, for comparison against R23–R25. Never used in rule bodies."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range hrca:Agent .
+
+
+# Data properties
+# ----------------------------------------------------------------------
+
+hrca:hasComponentWeight a owl:DatatypeProperty ;
+    rdfs:label "has Component Weight"@en ;
+    rdfs:comment "has Component Weight (g)."@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range xsd:decimal .
+
+hrca:hasComponentWidth a owl:DatatypeProperty ;
+    rdfs:label "has Component Width"@en ;
+    rdfs:comment "has Component Width (mm)."@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range xsd:decimal .
+
+hrca:hasComponentTimeInterval a owl:DatatypeProperty ;
+    rdfs:label "has Component Time Interval"@en ;
+    rdfs:comment "has Component Time Interval (s)."@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range xsd:decimal .
+
+hrca:hasTaskTimeInterval a owl:DatatypeProperty ;
+    rdfs:label "has Task Time Interval"@en ;
+    rdfs:comment "has Task Time Interval (s)."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range xsd:decimal .
+
+hrca:requiresWeight a owl:DatatypeProperty ;
+    rdfs:label "requires Weight"@en ;
+    rdfs:comment "requires Weight (g)."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range xsd:decimal .
+
+hrca:requiresWidth a owl:DatatypeProperty ;
+    rdfs:label "requires Width"@en ;
+    rdfs:comment "requires Width (mm)."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range xsd:decimal .
+
+hrca:hasMaxPayload a owl:DatatypeProperty ;
+    rdfs:label "has Max Payload"@en ;
+    rdfs:comment "has Max Payload (g)."@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range xsd:decimal .
+
+hrca:hasMaxWidth a owl:DatatypeProperty ;
+    rdfs:label "has Max Width"@en ;
+    rdfs:comment "has Max Width (mm)."@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range xsd:decimal .
+
+hrca:hasReachableRadius a owl:DatatypeProperty ;
+    rdfs:label "has Reachable Radius"@en ;
+    rdfs:comment "has Reachable Radius (mm)."@en ;
+    rdfs:domain hrca:Agent ;
+    rdfs:range xsd:decimal .
+
+hrca:hasActionDuration a owl:DatatypeProperty ;
+    rdfs:label "has Action Duration"@en ;
+    rdfs:comment "has Action Duration (s)."@en ;
+    rdfs:domain hrca:Action ;
+    rdfs:range xsd:decimal .
+
+hrca:hasReleaseTime a owl:DatatypeProperty ;
+    rdfs:label "has Release Time"@en ;
+    rdfs:comment "has Release Time (s)."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range xsd:decimal .
+
+hrca:hasREBAScore a owl:DatatypeProperty ;
+    rdfs:label "has REBAScore"@en ;
+    rdfs:comment "REBA score at the current decision point."@en ;
+    rdfs:domain hrca:Human ;
+    rdfs:range xsd:integer .
+
+hrca:hasTaskIndex a owl:DatatypeProperty ;
+    rdfs:label "has Task Index"@en ;
+    rdfs:comment "Task identifier number, independent of order."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range xsd:integer .
+
+hrca:hasActionIndex a owl:DatatypeProperty ;
+    rdfs:label "has Action Index"@en ;
+    rdfs:comment "One-based position within the task."@en ;
+    rdfs:domain hrca:Action ;
+    rdfs:range xsd:integer .
+
+hrca:hasStepIndex a owl:DatatypeProperty ;
+    rdfs:label "has Step Index"@en ;
+    rdfs:comment "One-based position in the template."@en ;
+    rdfs:domain hrca:TemplateStep ;
+    rdfs:range xsd:integer .
+
+hrca:hasOrder a owl:DatatypeProperty ;
+    rdfs:label "has Order"@en ;
+    rdfs:comment "Ordered skills in a case template, also represented by indexed template steps."@en ;
+    rdfs:domain hrca:ActionTemplate ;
+    rdfs:range xsd:string .
+
+hrca:hasComponentName a owl:DatatypeProperty ;
+    rdfs:label "has Component Name"@en ;
+    rdfs:comment "Physical component name used in the task input."@en ;
+    rdfs:domain hrca:Component ;
+    rdfs:range xsd:string .
+
+hrca:hasRobotSupportDuration a owl:DatatypeProperty ;
+    rdfs:label "has Robot Support Duration"@en ;
+    rdfs:comment "Duration (s) of the configured support option. Zero when no option is provided."@en ;
+    rdfs:domain hrca:Task ;
+    rdfs:range xsd:decimal .
+
+
+# Product and job
+# ----------------------------------------------------------------------
+
+hrca:BV704 a hrca:Product, owl:NamedIndividual ;
+    rdfs:label "BV704 ball valve"@en ;
+    hrca:hasComponent hrca:Ball, hrca:Body, hrca:EndCap, hrca:Gland, hrca:Handle, hrca:Nut, hrca:O_Ring1, hrca:O_Ring2, hrca:O_Ring3, hrca:Seat1, hrca:Seat2, hrca:Stem, hrca:Stopper, hrca:Washer .
+
+hrca:Job_BV704 a hrca:Job, owl:NamedIndividual ;
+    rdfs:label "Assemble one BV704 ball valve"@en ;
+    hrca:hasProduct hrca:BV704 ;
+    hrca:hasTask hrca:T1, hrca:T10, hrca:T11, hrca:T12, hrca:T13, hrca:T14, hrca:T15, hrca:T16, hrca:T17, hrca:T2, hrca:T3, hrca:T4, hrca:T5, hrca:T6, hrca:T7, hrca:T8, hrca:T9 .
+
+
+# State vocabulary
+# ----------------------------------------------------------------------
+
+hrca:SafeStatus a hrca:StatusLevel, owl:NamedIndividual ;
+    rdfs:label "Safe Status"@en .
+
+hrca:AlertStatus a hrca:StatusLevel, owl:NamedIndividual ;
+    rdfs:label "Alert Status"@en .
+
+hrca:DangerStatus a hrca:StatusLevel, owl:NamedIndividual ;
+    rdfs:label "Danger Status"@en .
+
+hrca:Non-Fatigue a hrca:HumanFatigueLevel, owl:NamedIndividual ;
+    rdfs:label "Non-Fatigue"@en .
+
+hrca:Transition-to-Fatigue a hrca:HumanFatigueLevel, owl:NamedIndividual ;
+    rdfs:label "Transition-to-Fatigue"@en .
+
+hrca:Fatigue a hrca:HumanFatigueLevel, owl:NamedIndividual ;
+    rdfs:label "Fatigue"@en .
+
+
+# Agents and initial state
+# ----------------------------------------------------------------------
+
+hrca:Human1 a hrca:Agent, hrca:Human, owl:NamedIndividual ;
+    rdfs:label "Human1"@en ;
+    rdfs:comment "Initial REBA score and fatigue level follow the input ontology. Human handling limits and reach use the BV704 capability table."@en ;
+    hrca:hasFatigueLevel hrca:Non-Fatigue ;
+    hrca:hasMaxPayload "25000"^^xsd:decimal ;
+    hrca:hasMaxWidth "600"^^xsd:decimal ;
+    hrca:hasPosture hrca:Posture_Human1 ;
+    hrca:hasREBAScore "2"^^xsd:integer ;
+    hrca:hasReachableRadius "599"^^xsd:decimal ;
+    hrca:hasSkill hrca:SK_Apply, hrca:SK_Approach, hrca:SK_Glue, hrca:SK_Grasp, hrca:SK_Hold, hrca:SK_Insert, hrca:SK_Mate, hrca:SK_Measure, hrca:SK_Move, hrca:SK_Place, hrca:SK_Rivet, hrca:SK_Rotate, hrca:SK_Screw, hrca:SK_Slide, hrca:SK_Weld .
+
+hrca:Robot1 a hrca:Agent, hrca:Robot, owl:NamedIndividual ;
+    rdfs:label "Robot1"@en ;
+    rdfs:comment "Reachability describes access to a component. The configured assistance actions are specified separately."@en ;
+    hrca:hasMaxPayload "5000"^^xsd:decimal ;
+    hrca:hasMaxWidth "85"^^xsd:decimal ;
+    hrca:hasReachableRadius "850"^^xsd:decimal ;
+    hrca:hasSkill hrca:SK_Approach, hrca:SK_Grasp, hrca:SK_Hold, hrca:SK_Move, hrca:SK_Place .
+
+hrca:Posture_Human1 a hrca:HumanPosture, owl:NamedIndividual ;
+    rdfs:label "Initial posture of Human 1"@en .
+
+
+# Key actions
+# ----------------------------------------------------------------------
+
+hrca:KA_Place a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Place"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Place .
+
+hrca:KA_Insert a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Insert"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Insert .
+
+hrca:KA_Align a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Align"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Align .
+
+hrca:KA_Mate a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Mate"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Mate .
+
+hrca:KA_Slide a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Slide"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Slide .
+
+hrca:KA_Screw a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Screw"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Screw .
+
+hrca:KA_Nut a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Nut"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Nut .
+
+hrca:KA_Rivet a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Rivet"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Rivet .
+
+hrca:KA_Clip a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Clip"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Clip .
+
+hrca:KA_Glue a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Glue"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Glue .
+
+hrca:KA_Weld a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Weld"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Weld .
+
+hrca:KA_Rotate a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Rotate"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Rotate .
+
+hrca:KA_Apply a hrca:KeyAction, owl:NamedIndividual ;
+    rdfs:label "Apply"@en ;
+    hrca:hasKeyActionSkill hrca:SK_Apply .
+
+
+# Action templates
+# ----------------------------------------------------------------------
+
+hrca:AAT_Place a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Place template"@en ;
+    hrca:hasKeyAction hrca:KA_Place ;
+    hrca:hasOrder "Approach > Grasp > Move > Place"^^xsd:string ;
+    hrca:hasTemplateStep hrca:Step_Place_01, hrca:Step_Place_02, hrca:Step_Place_03, hrca:Step_Place_04 .
+
+hrca:AAT_Insert a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Insert template"@en ;
+    rdfs:comment "The ordered insertion template includes Align immediately before Insert."@en ;
+    hrca:hasKeyAction hrca:KA_Insert ;
+    hrca:hasOrder "Approach > Grasp > Move > Align > Insert"^^xsd:string ;
+    hrca:hasTemplateStep hrca:Step_Insert_01, hrca:Step_Insert_02, hrca:Step_Insert_03, hrca:Step_Insert_04, hrca:Step_Insert_05 .
+
+hrca:AAT_Align a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Align template"@en ;
+    hrca:hasKeyAction hrca:KA_Align ;
+    hrca:hasTemplateStep hrca:Step_Align_Align, hrca:Step_Align_Approach, hrca:Step_Align_Grasp, hrca:Step_Align_Move .
+
+hrca:AAT_Mate a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Mate template"@en ;
+    hrca:hasKeyAction hrca:KA_Mate ;
+    hrca:hasTemplateStep hrca:Step_Mate_Approach, hrca:Step_Mate_Grasp, hrca:Step_Mate_Move .
+
+hrca:AAT_Slide a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Slide template"@en ;
+    hrca:hasKeyAction hrca:KA_Slide ;
+    hrca:hasTemplateStep hrca:Step_Slide_Approach, hrca:Step_Slide_Grasp, hrca:Step_Slide_Move, hrca:Step_Slide_Slide .
+
+hrca:AAT_Screw a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Screw template"@en ;
+    hrca:hasKeyAction hrca:KA_Screw ;
+    hrca:hasOrder "Approach > Grasp > Move > Screw"^^xsd:string ;
+    hrca:hasTemplateStep hrca:Step_Screw_01, hrca:Step_Screw_02, hrca:Step_Screw_03, hrca:Step_Screw_04 .
+
+hrca:AAT_Nut a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Nut template"@en ;
+    hrca:hasKeyAction hrca:KA_Nut ;
+    hrca:hasTemplateStep hrca:Step_Nut_Approach, hrca:Step_Nut_Grasp, hrca:Step_Nut_Move, hrca:Step_Nut_Screw .
+
+hrca:AAT_Rivet a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Rivet template"@en ;
+    hrca:hasKeyAction hrca:KA_Rivet ;
+    hrca:hasTemplateStep hrca:Step_Rivet_Approach, hrca:Step_Rivet_Grasp, hrca:Step_Rivet_Insert, hrca:Step_Rivet_Move .
+
+hrca:AAT_Clip a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Clip template"@en ;
+    hrca:hasKeyAction hrca:KA_Clip ;
+    hrca:hasTemplateStep hrca:Step_Clip_Approach, hrca:Step_Clip_Grasp, hrca:Step_Clip_Insert, hrca:Step_Clip_Move .
+
+hrca:AAT_Glue a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Glue template"@en ;
+    hrca:hasKeyAction hrca:KA_Glue ;
+    hrca:hasTemplateStep hrca:Step_Glue_Approach, hrca:Step_Glue_Move, hrca:Step_Glue_Slide .
+
+hrca:AAT_Weld a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Weld template"@en ;
+    hrca:hasKeyAction hrca:KA_Weld ;
+    hrca:hasTemplateStep hrca:Step_Weld_Approach, hrca:Step_Weld_Move, hrca:Step_Weld_Slide .
+
+hrca:AAT_Rotate a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Rotate template"@en ;
+    hrca:hasKeyAction hrca:KA_Rotate ;
+    hrca:hasTemplateStep hrca:Step_Rotate_Approach, hrca:Step_Rotate_Grasp, hrca:Step_Rotate_Rotate .
+
+hrca:AAT_Apply a hrca:ActionTemplate, owl:NamedIndividual ;
+    rdfs:label "Apply template"@en ;
+    rdfs:comment "Case-specific extension for grease application. A single operation is recorded because no further decomposition is supplied."@en ;
+    hrca:hasKeyAction hrca:KA_Apply ;
+    hrca:hasOrder "Apply"^^xsd:string ;
+    hrca:hasTemplateStep hrca:Step_Apply_01 .
+
+
+# Template steps
+# ----------------------------------------------------------------------
+
+hrca:Step_Place_01 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Place / 1 / Approach"@en ;
+    hrca:hasStepIndex "1"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Place_02 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Place / 2 / Grasp"@en ;
+    hrca:hasStepIndex "2"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Place_03 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Place / 3 / Move"@en ;
+    hrca:hasStepIndex "3"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Place_04 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Place / 4 / Place"@en ;
+    hrca:hasStepIndex "4"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Place .
+
+hrca:Step_Insert_01 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Insert / 1 / Approach"@en ;
+    hrca:hasStepIndex "1"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Insert_02 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Insert / 2 / Grasp"@en ;
+    hrca:hasStepIndex "2"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Insert_03 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Insert / 3 / Move"@en ;
+    hrca:hasStepIndex "3"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Insert_04 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Insert / 4 / Align"@en ;
+    hrca:hasStepIndex "4"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Align .
+
+hrca:Step_Insert_05 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Insert / 5 / Insert"@en ;
+    hrca:hasStepIndex "5"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Insert .
+
+hrca:Step_Align_Align a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Align / Align"@en ;
+    hrca:hasStepSkill hrca:SK_Align .
+
+hrca:Step_Align_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Align / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Align_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Align / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Align_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Align / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Mate_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Mate / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Mate_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Mate / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Mate_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Mate / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Slide_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Slide / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Slide_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Slide / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Slide_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Slide / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Slide_Slide a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Slide / Slide"@en ;
+    hrca:hasStepSkill hrca:SK_Slide .
+
+hrca:Step_Screw_01 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Screw / 1 / Approach"@en ;
+    hrca:hasStepIndex "1"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Screw_02 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Screw / 2 / Grasp"@en ;
+    hrca:hasStepIndex "2"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Screw_03 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Screw / 3 / Move"@en ;
+    hrca:hasStepIndex "3"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Screw_04 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Screw / 4 / Screw"@en ;
+    hrca:hasStepIndex "4"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Screw .
+
+hrca:Step_Nut_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Nut / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Nut_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Nut / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Nut_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Nut / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Nut_Screw a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Nut / Screw"@en ;
+    hrca:hasStepSkill hrca:SK_Screw .
+
+hrca:Step_Rivet_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rivet / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Rivet_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rivet / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Rivet_Insert a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rivet / Insert"@en ;
+    hrca:hasStepSkill hrca:SK_Insert .
+
+hrca:Step_Rivet_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rivet / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Clip_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Clip / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Clip_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Clip / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Clip_Insert a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Clip / Insert"@en ;
+    hrca:hasStepSkill hrca:SK_Insert .
+
+hrca:Step_Clip_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Clip / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Glue_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Glue / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Glue_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Glue / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Glue_Slide a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Glue / Slide"@en ;
+    hrca:hasStepSkill hrca:SK_Slide .
+
+hrca:Step_Weld_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Weld / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Weld_Move a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Weld / Move"@en ;
+    hrca:hasStepSkill hrca:SK_Move .
+
+hrca:Step_Weld_Slide a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Weld / Slide"@en ;
+    hrca:hasStepSkill hrca:SK_Slide .
+
+hrca:Step_Rotate_Approach a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rotate / Approach"@en ;
+    hrca:hasStepSkill hrca:SK_Approach .
+
+hrca:Step_Rotate_Grasp a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rotate / Grasp"@en ;
+    hrca:hasStepSkill hrca:SK_Grasp .
+
+hrca:Step_Rotate_Rotate a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Rotate / Rotate"@en ;
+    hrca:hasStepSkill hrca:SK_Rotate .
+
+hrca:Step_Apply_01 a hrca:TemplateStep, owl:NamedIndividual ;
+    rdfs:label "Apply / 1 / Apply"@en ;
+    hrca:hasStepIndex "1"^^xsd:integer ;
+    hrca:hasStepSkill hrca:SK_Apply .
+
+
+# Skills
+# ----------------------------------------------------------------------
+
+hrca:SK_Align a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Align"@en .
+
+hrca:SK_Apply a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Apply"@en ;
+    rdfs:comment "Case-specific skill inferred from the recorded human eligibility for T15–T17. No new robot skill is assumed."@en .
+
+hrca:SK_Approach a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Approach"@en .
+
+hrca:SK_Clip a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Clip"@en .
+
+hrca:SK_Glue a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Glue"@en .
+
+hrca:SK_Grasp a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Grasp"@en .
+
+hrca:SK_Hold a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Hold"@en .
+
+hrca:SK_Insert a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Insert"@en .
+
+hrca:SK_Mate a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Mate"@en .
+
+hrca:SK_Measure a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Measure"@en .
+
+hrca:SK_Move a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Move"@en .
+
+hrca:SK_Nut a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Nut"@en .
+
+hrca:SK_Place a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Place"@en .
+
+hrca:SK_Rivet a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Rivet"@en .
+
+hrca:SK_Rotate a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Rotate"@en .
+
+hrca:SK_Screw a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Screw"@en .
+
+hrca:SK_Slide a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Slide"@en .
+
+hrca:SK_Weld a hrca:Skill, owl:NamedIndividual ;
+    rdfs:label "Weld"@en .
+
+
+# Tools
+# ----------------------------------------------------------------------
+
+hrca:TL_Glue a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "Glue"@en .
+
+hrca:TL_Grease a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "Grease"@en .
+
+hrca:TL_None a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "None"@en .
+
+hrca:TL_NutTool a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "NutTool"@en .
+
+hrca:TL_RivetTool a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "RivetTool"@en .
+
+hrca:TL_ScrewDriver a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "ScrewDriver"@en .
+
+hrca:TL_Shaft a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "Shaft"@en .
+
+hrca:TL_THandle a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "THandle"@en .
+
+hrca:TL_Welder a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "Welder"@en .
+
+hrca:TL_Wrench a hrca:Tool, owl:NamedIndividual ;
+    rdfs:label "Wrench"@en .
+
+
+# Target relations
+# ----------------------------------------------------------------------
+
+hrca:TR_AlignedWith a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "AlignedWith"@en .
+
+hrca:TR_AlongEdgeOf a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "AlongEdgeOf"@en .
+
+hrca:TR_AtPosition a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "AtPosition"@en .
+
+hrca:TR_Inside a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "Inside"@en .
+
+hrca:TR_Into a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "Into"@en .
+
+hrca:TR_On a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "On"@en .
+
+hrca:TR_Onto a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "Onto"@en .
+
+hrca:TR_OuterSurface a hrca:TargetRelation, owl:NamedIndividual ;
+    rdfs:label "Outer surface"@en .
+
+
+# Contextual references
+# ----------------------------------------------------------------------
+
+hrca:Workbench a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Workbench"@en ;
+    rdfs:comment "Contextual reference only. Not a member of the assembled product."@en .
+
+hrca:Grease a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Grease"@en ;
+    rdfs:comment "Contextual reference only. Not a member of the assembled product."@en .
+
+
+# Components and operation targets
+# ----------------------------------------------------------------------
+
+hrca:Body a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Body"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Place ;
+    hrca:hasComponentName "Body"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Workbench ;
+    hrca:hasComponentTargetRelation hrca:TR_On ;
+    hrca:hasComponentTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "353"^^xsd:decimal ;
+    hrca:hasComponentWidth "38"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T1 .
+
+hrca:O_Ring1 a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "O-ring1"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "O-ring1"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Seat1 ;
+    hrca:hasComponentTargetRelation hrca:TR_Onto ;
+    hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "0.1"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T2 .
+
+hrca:O_Ring2 a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "O-ring2"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "O-ring2"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Seat2 ;
+    hrca:hasComponentTargetRelation hrca:TR_Onto ;
+    hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "0.1"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T3 .
+
+hrca:O_Ring3 a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "O-ring3"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "O-ring3"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:EndCap ;
+    hrca:hasComponentTargetRelation hrca:TR_Onto ;
+    hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "0.1"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T4 .
+
+hrca:Seat1 a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Seat1"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Seat1"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "5.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_Shaft ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "23"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T5 .
+
+hrca:Stem a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Stem"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Stem"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "5.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "8.0"^^xsd:decimal ;
+    hrca:hasComponentWidth "9.5"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T6 .
+
+hrca:Ball a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Ball"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Ball"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "6.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_Shaft ;
+    hrca:hasComponentWeight "22.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "25"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T7 .
+
+hrca:Seat2 a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Seat2"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Seat2"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "5.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_Shaft ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "23"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T8 .
+
+hrca:EndCap a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "End Cap"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Screw ;
+    hrca:hasComponentName "End Cap"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_Wrench ;
+    hrca:hasComponentWeight "100.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "33.3"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T9 .
+
+hrca:Gland a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Gland"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Gland"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "3.0"^^xsd:decimal ;
+    hrca:hasComponentWidth "12.5"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T10 .
+
+hrca:Handle a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Handle"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Handle"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Stem ;
+    hrca:hasComponentTargetRelation hrca:TR_Onto ;
+    hrca:hasComponentTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "24"^^xsd:decimal ;
+    hrca:hasComponentWidth "65.5"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T11 .
+
+hrca:Washer a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Washer"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Washer"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Stem ;
+    hrca:hasComponentTargetRelation hrca:TR_Onto ;
+    hrca:hasComponentTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "14.3"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T12 .
+
+hrca:Nut a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Nut"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Screw ;
+    hrca:hasComponentName "Nut"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Stem ;
+    hrca:hasComponentTargetRelation hrca:TR_Onto ;
+    hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_Wrench ;
+    hrca:hasComponentWeight "4.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "13"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T13 .
+
+hrca:Stopper a hrca:Component, owl:NamedIndividual ;
+    rdfs:label "Stopper"@en ;
+    hrca:hasComponentKeyAction hrca:KA_Insert ;
+    hrca:hasComponentName "Stopper"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Body ;
+    hrca:hasComponentTargetRelation hrca:TR_Into ;
+    hrca:hasComponentTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "3.0"^^xsd:decimal ;
+    hrca:hasComponentWidth "4.8"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasTaskForComponent hrca:T14 .
+
+hrca:Seat1_OuterSurface a hrca:Component, hrca:ComponentFeature, owl:NamedIndividual ;
+    rdfs:label "Seat1 outer surface"@en ;
+    hrca:featureOf hrca:Seat1 ;
+    hrca:hasComponentKeyAction hrca:KA_Apply ;
+    hrca:hasComponentName "Seat1"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Grease ;
+    hrca:hasComponentTargetRelation hrca:TR_OuterSurface ;
+    hrca:hasComponentTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "23"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1 ;
+    hrca:hasTaskForComponent hrca:T15 .
+
+hrca:Seat2_OuterSurface a hrca:Component, hrca:ComponentFeature, owl:NamedIndividual ;
+    rdfs:label "Seat2 outer surface"@en ;
+    hrca:featureOf hrca:Seat2 ;
+    hrca:hasComponentKeyAction hrca:KA_Apply ;
+    hrca:hasComponentName "Seat2"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Grease ;
+    hrca:hasComponentTargetRelation hrca:TR_OuterSurface ;
+    hrca:hasComponentTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "1.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "23"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1 ;
+    hrca:hasTaskForComponent hrca:T16 .
+
+hrca:EndCap_OuterSurface a hrca:Component, hrca:ComponentFeature, owl:NamedIndividual ;
+    rdfs:label "End Cap outer surface"@en ;
+    hrca:featureOf hrca:EndCap ;
+    hrca:hasComponentKeyAction hrca:KA_Apply ;
+    hrca:hasComponentName "End Cap"^^xsd:string ;
+    hrca:hasComponentReferenceComponent hrca:Grease ;
+    hrca:hasComponentTargetRelation hrca:TR_OuterSurface ;
+    hrca:hasComponentTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasComponentTool hrca:TL_None ;
+    hrca:hasComponentWeight "100.5"^^xsd:decimal ;
+    hrca:hasComponentWidth "33.3"^^xsd:decimal ;
+    hrca:hasReachableByAgent hrca:Human1 ;
+    hrca:hasTaskForComponent hrca:T17 .
+
+
+# BV704 assembly tasks
+# ----------------------------------------------------------------------
+
+hrca:T1 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T1 / Place Body"@en ;
+    hrca:hasAction hrca:A_T1_01_Approach, hrca:A_T1_02_Grasp, hrca:A_T1_03_Move, hrca:A_T1_04_Place ;
+    hrca:hasActionTemplate hrca:AAT_Place ;
+    hrca:hasAssistanceOption hrca:A_T1_01_Approach, hrca:A_T1_02_Grasp, hrca:A_T1_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1, hrca:Robot1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "1"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Place ;
+    hrca:hasTaskReferenceComponent hrca:Workbench ;
+    hrca:hasTaskTargetComponent hrca:Body ;
+    hrca:hasTaskTargetRelation hrca:TR_On ;
+    hrca:hasTaskTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T15 ;
+    hrca:requiresTaskSkill hrca:SK_Place ;
+    hrca:requiresWeight "353"^^xsd:decimal ;
+    hrca:requiresWidth "38"^^xsd:decimal .
+
+hrca:T2 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T2 / Insert O-ring1"@en ;
+    hrca:hasAction hrca:A_T2_01_Approach, hrca:A_T2_02_Grasp, hrca:A_T2_03_Move, hrca:A_T2_04_Align, hrca:A_T2_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T2_01_Approach, hrca:A_T2_02_Grasp, hrca:A_T2_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "2"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Seat1 ;
+    hrca:hasTaskTargetComponent hrca:O_Ring1 ;
+    hrca:hasTaskTargetRelation hrca:TR_Onto ;
+    hrca:hasTaskTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T5 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "0.1"^^xsd:decimal .
+
+hrca:T3 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T3 / Insert O-ring2"@en ;
+    hrca:hasAction hrca:A_T3_01_Approach, hrca:A_T3_02_Grasp, hrca:A_T3_03_Move, hrca:A_T3_04_Align, hrca:A_T3_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T3_01_Approach, hrca:A_T3_02_Grasp, hrca:A_T3_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "3"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Seat2 ;
+    hrca:hasTaskTargetComponent hrca:O_Ring2 ;
+    hrca:hasTaskTargetRelation hrca:TR_Onto ;
+    hrca:hasTaskTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T8 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "0.1"^^xsd:decimal .
+
+hrca:T4 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T4 / Insert O-ring3"@en ;
+    hrca:hasAction hrca:A_T4_01_Approach, hrca:A_T4_02_Grasp, hrca:A_T4_03_Move, hrca:A_T4_04_Align, hrca:A_T4_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T4_01_Approach, hrca:A_T4_02_Grasp, hrca:A_T4_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "4"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:EndCap ;
+    hrca:hasTaskTargetComponent hrca:O_Ring3 ;
+    hrca:hasTaskTargetRelation hrca:TR_Onto ;
+    hrca:hasTaskTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T9 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "0.1"^^xsd:decimal .
+
+hrca:T5 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T5 / Insert Seat1"@en ;
+    hrca:hasAction hrca:A_T5_01_Approach, hrca:A_T5_02_Grasp, hrca:A_T5_03_Move, hrca:A_T5_04_Align, hrca:A_T5_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T5_01_Approach, hrca:A_T5_02_Grasp, hrca:A_T5_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "5"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:Seat1 ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "5.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_Shaft ;
+    hrca:precedesTask hrca:T6 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "23"^^xsd:decimal .
+
+hrca:T6 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T6 / Insert Stem"@en ;
+    hrca:hasAction hrca:A_T6_01_Approach, hrca:A_T6_02_Grasp, hrca:A_T6_03_Move, hrca:A_T6_04_Align, hrca:A_T6_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T6_01_Approach, hrca:A_T6_02_Grasp, hrca:A_T6_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "6"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:Stem ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "5.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T7 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "8.0"^^xsd:decimal ;
+    hrca:requiresWidth "9.5"^^xsd:decimal .
+
+hrca:T7 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T7 / Insert Ball"@en ;
+    hrca:hasAction hrca:A_T7_01_Approach, hrca:A_T7_02_Grasp, hrca:A_T7_03_Move, hrca:A_T7_04_Align, hrca:A_T7_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T7_01_Approach, hrca:A_T7_02_Grasp, hrca:A_T7_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "7"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:Ball ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "6.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_Shaft ;
+    hrca:precedesTask hrca:T16 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "22.5"^^xsd:decimal ;
+    hrca:requiresWidth "25"^^xsd:decimal .
+
+hrca:T8 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T8 / Insert Seat2"@en ;
+    hrca:hasAction hrca:A_T8_01_Approach, hrca:A_T8_02_Grasp, hrca:A_T8_03_Move, hrca:A_T8_04_Align, hrca:A_T8_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "8"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:Seat2 ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "5.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_Shaft ;
+    hrca:precedesTask hrca:T17, hrca:T9 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "23"^^xsd:decimal .
+
+hrca:T9 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T9 / Screw End Cap"@en ;
+    hrca:hasAction hrca:A_T9_01_Approach, hrca:A_T9_02_Grasp, hrca:A_T9_03_Move, hrca:A_T9_04_Screw ;
+    hrca:hasActionTemplate hrca:AAT_Screw ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "9"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Screw ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:EndCap ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_Wrench ;
+    hrca:precedesTask hrca:T10 ;
+    hrca:requiresTaskSkill hrca:SK_Screw ;
+    hrca:requiresWeight "100.5"^^xsd:decimal ;
+    hrca:requiresWidth "33.3"^^xsd:decimal .
+
+hrca:T10 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T10 / Insert Gland"@en ;
+    hrca:hasAction hrca:A_T10_01_Approach, hrca:A_T10_02_Grasp, hrca:A_T10_03_Move, hrca:A_T10_04_Align, hrca:A_T10_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "10"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:Gland ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T11, hrca:T14 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "3.0"^^xsd:decimal ;
+    hrca:requiresWidth "12.5"^^xsd:decimal .
+
+hrca:T11 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T11 / Insert Handle"@en ;
+    hrca:hasAction hrca:A_T11_01_Approach, hrca:A_T11_02_Grasp, hrca:A_T11_03_Move, hrca:A_T11_04_Align, hrca:A_T11_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T11_01_Approach, hrca:A_T11_02_Grasp, hrca:A_T11_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "11"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Stem ;
+    hrca:hasTaskTargetComponent hrca:Handle ;
+    hrca:hasTaskTargetRelation hrca:TR_Onto ;
+    hrca:hasTaskTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T12 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "24"^^xsd:decimal ;
+    hrca:requiresWidth "65.5"^^xsd:decimal .
+
+hrca:T12 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T12 / Insert Washer"@en ;
+    hrca:hasAction hrca:A_T12_01_Approach, hrca:A_T12_02_Grasp, hrca:A_T12_03_Move, hrca:A_T12_04_Align, hrca:A_T12_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "12"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Stem ;
+    hrca:hasTaskTargetComponent hrca:Washer ;
+    hrca:hasTaskTargetRelation hrca:TR_Onto ;
+    hrca:hasTaskTimeInterval "3.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T13 ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "14.3"^^xsd:decimal .
+
+hrca:T13 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T13 / Screw Nut"@en ;
+    hrca:hasAction hrca:A_T13_01_Approach, hrca:A_T13_02_Grasp, hrca:A_T13_03_Move, hrca:A_T13_04_Screw ;
+    hrca:hasActionTemplate hrca:AAT_Screw ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "13"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Screw ;
+    hrca:hasTaskReferenceComponent hrca:Stem ;
+    hrca:hasTaskTargetComponent hrca:Nut ;
+    hrca:hasTaskTargetRelation hrca:TR_Onto ;
+    hrca:hasTaskTimeInterval "8.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_Wrench ;
+    hrca:requiresTaskSkill hrca:SK_Screw ;
+    hrca:requiresWeight "4.5"^^xsd:decimal ;
+    hrca:requiresWidth "13"^^xsd:decimal .
+
+hrca:T14 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T14 / Insert Stopper"@en ;
+    hrca:hasAction hrca:A_T14_01_Approach, hrca:A_T14_02_Grasp, hrca:A_T14_03_Move, hrca:A_T14_04_Align, hrca:A_T14_05_Insert ;
+    hrca:hasActionTemplate hrca:AAT_Insert ;
+    hrca:hasAssistanceOption hrca:A_T14_01_Approach, hrca:A_T14_02_Grasp, hrca:A_T14_03_Move ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "1.35"^^xsd:decimal ;
+    hrca:hasTaskIndex "14"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Insert ;
+    hrca:hasTaskReferenceComponent hrca:Body ;
+    hrca:hasTaskTargetComponent hrca:Stopper ;
+    hrca:hasTaskTargetRelation hrca:TR_Into ;
+    hrca:hasTaskTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:requiresTaskSkill hrca:SK_Insert ;
+    hrca:requiresWeight "3.0"^^xsd:decimal ;
+    hrca:requiresWidth "4.8"^^xsd:decimal .
+
+hrca:T15 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T15 / Apply Seat1 outer surface"@en ;
+    hrca:hasAction hrca:A_T15_01_Apply ;
+    hrca:hasActionTemplate hrca:AAT_Apply ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "15"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Apply ;
+    hrca:hasTaskReferenceComponent hrca:Grease ;
+    hrca:hasTaskTargetComponent hrca:Seat1_OuterSurface ;
+    hrca:hasTaskTargetRelation hrca:TR_OuterSurface ;
+    hrca:hasTaskTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T5 ;
+    hrca:requiresTaskSkill hrca:SK_Apply ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "23"^^xsd:decimal .
+
+hrca:T16 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T16 / Apply Seat2 outer surface"@en ;
+    hrca:hasAction hrca:A_T16_01_Apply ;
+    hrca:hasActionTemplate hrca:AAT_Apply ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "16"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Apply ;
+    hrca:hasTaskReferenceComponent hrca:Grease ;
+    hrca:hasTaskTargetComponent hrca:Seat2_OuterSurface ;
+    hrca:hasTaskTargetRelation hrca:TR_OuterSurface ;
+    hrca:hasTaskTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T8 ;
+    hrca:requiresTaskSkill hrca:SK_Apply ;
+    hrca:requiresWeight "1.5"^^xsd:decimal ;
+    hrca:requiresWidth "23"^^xsd:decimal .
+
+hrca:T17 a hrca:Task, owl:NamedIndividual ;
+    rdfs:label "T17 / Apply End Cap outer surface"@en ;
+    hrca:hasAction hrca:A_T17_01_Apply ;
+    hrca:hasActionTemplate hrca:AAT_Apply ;
+    hrca:hasCandidateAgent hrca:Human1 ;
+    hrca:hasReleaseTime "0.0"^^xsd:decimal ;
+    hrca:hasRobotSupportDuration "0.0"^^xsd:decimal ;
+    hrca:hasTaskIndex "17"^^xsd:integer ;
+    hrca:hasTaskKeyAction hrca:KA_Apply ;
+    hrca:hasTaskReferenceComponent hrca:Grease ;
+    hrca:hasTaskTargetComponent hrca:EndCap_OuterSurface ;
+    hrca:hasTaskTargetRelation hrca:TR_OuterSurface ;
+    hrca:hasTaskTimeInterval "4.0"^^xsd:decimal ;
+    hrca:hasTaskTool hrca:TL_None ;
+    hrca:precedesTask hrca:T9 ;
+    hrca:requiresTaskSkill hrca:SK_Apply ;
+    hrca:requiresWeight "100.5"^^xsd:decimal ;
+    hrca:requiresWidth "33.3"^^xsd:decimal .
+
+
+# Task-specific actions
+# ----------------------------------------------------------------------
+
+hrca:A_T1_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T1 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Place_01 ;
+    hrca:precedesAction hrca:A_T1_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T1_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T1 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Place_02 ;
+    hrca:precedesAction hrca:A_T1_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T1_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T1 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Place_03 ;
+    hrca:precedesAction hrca:A_T1_04_Place ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T1_04_Place a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T1 / 4 / Place"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Place_04 ;
+    hrca:requiresActionSkill hrca:SK_Place .
+
+hrca:A_T2_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T2 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T2_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T2_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T2 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T2_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T2_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T2 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T2_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T2_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T2 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T2_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T2_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T2 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T3_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T3 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T3_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T3_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T3 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T3_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T3_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T3 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T3_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T3_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T3 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T3_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T3_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T3 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T4_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T4 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T4_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T4_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T4 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T4_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T4_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T4 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T4_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T4_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T4 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T4_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T4_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T4 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T5_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T5 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T5_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T5_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T5 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T5_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T5_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T5 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T5_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T5_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T5 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T5_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T5_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T5 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T6_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T6 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T6_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T6_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T6 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T6_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T6_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T6 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T6_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T6_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T6 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T6_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T6_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T6 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T7_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T7 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T7_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T7_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T7 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T7_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T7_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T7 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T7_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T7_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T7 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T7_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T7_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T7 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T8_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T8 / 1 / Approach"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T8_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T8_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T8 / 2 / Grasp"@en ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T8_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T8_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T8 / 3 / Move"@en ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T8_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T8_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T8 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T8_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T8_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T8 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T9_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T9 / 1 / Approach"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_01 ;
+    hrca:precedesAction hrca:A_T9_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T9_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T9 / 2 / Grasp"@en ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_02 ;
+    hrca:precedesAction hrca:A_T9_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T9_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T9 / 3 / Move"@en ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_03 ;
+    hrca:precedesAction hrca:A_T9_04_Screw ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T9_04_Screw a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T9 / 4 / Screw"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_04 ;
+    hrca:requiresActionSkill hrca:SK_Screw .
+
+hrca:A_T10_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T10 / 1 / Approach"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T10_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T10_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T10 / 2 / Grasp"@en ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T10_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T10_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T10 / 3 / Move"@en ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T10_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T10_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T10 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T10_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T10_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T10 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T11_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T11 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T11_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T11_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T11 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T11_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T11_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T11 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T11_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T11_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T11 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T11_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T11_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T11 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T12_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T12 / 1 / Approach"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T12_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T12_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T12 / 2 / Grasp"@en ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T12_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T12_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T12 / 3 / Move"@en ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T12_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T12_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T12 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T12_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T12_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T12 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T13_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T13 / 1 / Approach"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_01 ;
+    hrca:precedesAction hrca:A_T13_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T13_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T13 / 2 / Grasp"@en ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_02 ;
+    hrca:precedesAction hrca:A_T13_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T13_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T13 / 3 / Move"@en ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_03 ;
+    hrca:precedesAction hrca:A_T13_04_Screw ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T13_04_Screw a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T13 / 4 / Screw"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Screw_04 ;
+    hrca:requiresActionSkill hrca:SK_Screw .
+
+hrca:A_T14_01_Approach a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T14 / 1 / Approach"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_01 ;
+    hrca:precedesAction hrca:A_T14_02_Grasp ;
+    hrca:requiresActionSkill hrca:SK_Approach .
+
+hrca:A_T14_02_Grasp a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T14 / 2 / Grasp"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "2"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_02 ;
+    hrca:precedesAction hrca:A_T14_03_Move ;
+    hrca:requiresActionSkill hrca:SK_Grasp .
+
+hrca:A_T14_03_Move a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T14 / 3 / Move"@en ;
+    hrca:hasActionDuration "0.45"^^xsd:decimal ;
+    hrca:hasActionIndex "3"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_03 ;
+    hrca:precedesAction hrca:A_T14_04_Align ;
+    hrca:requiresActionSkill hrca:SK_Move .
+
+hrca:A_T14_04_Align a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T14 / 4 / Align"@en ;
+    hrca:hasActionIndex "4"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_04 ;
+    hrca:precedesAction hrca:A_T14_05_Insert ;
+    hrca:requiresActionSkill hrca:SK_Align .
+
+hrca:A_T14_05_Insert a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T14 / 5 / Insert"@en ;
+    hrca:hasActionIndex "5"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Insert_05 ;
+    hrca:requiresActionSkill hrca:SK_Insert .
+
+hrca:A_T15_01_Apply a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T15 / 1 / Apply"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Apply_01 ;
+    hrca:requiresActionSkill hrca:SK_Apply .
+
+hrca:A_T16_01_Apply a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T16 / 1 / Apply"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Apply_01 ;
+    hrca:requiresActionSkill hrca:SK_Apply .
+
+hrca:A_T17_01_Apply a hrca:Action, owl:NamedIndividual ;
+    rdfs:label "T17 / 1 / Apply"@en ;
+    hrca:hasActionIndex "1"^^xsd:integer ;
+    hrca:instantiatesStep hrca:Step_Apply_01 ;
+    hrca:requiresActionSkill hrca:SK_Apply .
+
+
+# SWRL variables
+# ----------------------------------------------------------------------
+
+hrca:var_ag a swrl:Variable .
+hrca:var_at a swrl:Variable .
+hrca:var_b a swrl:Variable .
+hrca:var_cp a swrl:Variable .
+hrca:var_cp2 a swrl:Variable .
+hrca:var_hm a swrl:Variable .
+hrca:var_ka a swrl:Variable .
+hrca:var_m a swrl:Variable .
+hrca:var_p a swrl:Variable .
+hrca:var_rb a swrl:Variable .
+hrca:var_s a swrl:Variable .
+hrca:var_sk a swrl:Variable .
+hrca:var_tk a swrl:Variable .
+hrca:var_tl a swrl:Variable .
+hrca:var_tr a swrl:Variable .
+hrca:var_w a swrl:Variable .
+
+# R1–R12 | Human status
+# ----------------------------------------------------------------------
+
+hrca:R1 a swrl:Imp ;
+    rdfs:label "R1" ;
+    rdfs:comment "Posture risk: Safe"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasREBAScore ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:var_s ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_s 1 ) ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( hrca:var_s 3 ) ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ] ) .
+
+hrca:R2 a swrl:Imp ;
+    rdfs:label "R2" ;
+    rdfs:comment "Posture risk: Alert"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasREBAScore ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:var_s ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_s 4 ) ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( hrca:var_s 7 ) ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ] ) .
+
+hrca:R3 a swrl:Imp ;
+    rdfs:label "R3" ;
+    rdfs:comment "Posture risk: Danger"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasREBAScore ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:var_s ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_s 8 ) ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:DangerStatus ] ) .
+
+hrca:R4 a swrl:Imp ;
+    rdfs:label "R4" ;
+    rdfs:comment "Fatigue status: Safe"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueLevel ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:Non-Fatigue ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ] ) .
+
+hrca:R5 a swrl:Imp ;
+    rdfs:label "R5" ;
+    rdfs:comment "Fatigue status: Alert"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueLevel ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:Transition-to-Fatigue ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ] ) .
+
+hrca:R6 a swrl:Imp ;
+    rdfs:label "R6" ;
+    rdfs:comment "Fatigue status: Danger"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueLevel ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:Fatigue ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:DangerStatus ] ) .
+
+hrca:R7 a swrl:Imp ;
+    rdfs:label "R7" ;
+    rdfs:comment "Danger overrides other indicators"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:DangerStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:DangerStatus ] ) .
+
+hrca:R8 a swrl:Imp ;
+    rdfs:label "R8" ;
+    rdfs:comment "Danger overrides other indicators"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:DangerStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:DangerStatus ] ) .
+
+hrca:R9 a swrl:Imp ;
+    rdfs:label "R9" ;
+    rdfs:comment "Combined status: Alert"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ] ) .
+
+hrca:R10 a swrl:Imp ;
+    rdfs:label "R10" ;
+    rdfs:comment "Combined status: Alert"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ] ) .
+
+hrca:R11 a swrl:Imp ;
+    rdfs:label "R11" ;
+    rdfs:comment "Combined status: Alert"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:AlertStatus ] ) .
+
+hrca:R12 a swrl:Imp ;
+    rdfs:label "R12" ;
+    rdfs:comment "Combined status: Safe"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasPostureRiskStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasFatigueStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:SafeStatus ] ) .
+
+# R13–R20 | Task requirements
+# ----------------------------------------------------------------------
+
+hrca:R13 a swrl:Imp ;
+    rdfs:label "R13" ;
+    rdfs:comment "Identify the task target"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskTargetComponent ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_cp ] ) .
+
+hrca:R14 a swrl:Imp ;
+    rdfs:label "R14" ;
+    rdfs:comment "Transfer key action"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasComponentKeyAction ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_ka ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_ka ] ) .
+
+hrca:R15 a swrl:Imp ;
+    rdfs:label "R15" ;
+    rdfs:comment "Transfer target relation"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasComponentTargetRelation ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tr ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskTargetRelation ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_tr ] ) .
+
+hrca:R16 a swrl:Imp ;
+    rdfs:label "R16" ;
+    rdfs:comment "Transfer reference component"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasComponentReferenceComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_cp2 ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskReferenceComponent ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_cp2 ] ) .
+
+hrca:R17 a swrl:Imp ;
+    rdfs:label "R17" ;
+    rdfs:comment "Transfer tool"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasComponentTool ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tl ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskTool ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_tl ] ) .
+
+hrca:R18 a swrl:Imp ;
+    rdfs:label "R18" ;
+    rdfs:comment "Transfer weight"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasComponentWeight ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_w ]
+    ) ;
+    swrl:head ( [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:requiresWeight ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_w ] ) .
+
+hrca:R19 a swrl:Imp ;
+    rdfs:label "R19" ;
+    rdfs:comment "Transfer width"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Component ; swrl:argument1 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskForComponent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasComponentWidth ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_b ]
+    ) ;
+    swrl:head ( [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:requiresWidth ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_b ] ) .
+
+hrca:R20 a swrl:Imp ;
+    rdfs:label "R20" ;
+    rdfs:comment "Match the task skill"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_ka ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasKeyActionSkill ; swrl:argument1 hrca:var_ka ; swrl:argument2 hrca:var_sk ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:requiresTaskSkill ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_sk ] ) .
+
+# R21–R22 | Capability
+# ----------------------------------------------------------------------
+
+hrca:R21 a swrl:Imp ;
+    rdfs:label "R21" ;
+    rdfs:comment "Static capability"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Agent ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:requiresTaskSkill ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_sk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasSkill ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_sk ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:requiresWeight ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_w ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasMaxPayload ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_p ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_p hrca:var_w ) ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:requiresWidth ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_b ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasMaxWidth ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_m ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_m hrca:var_b ) ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasStaticCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ] ) .
+
+hrca:R22 a swrl:Imp ;
+    rdfs:label "R22" ;
+    rdfs:comment "Dynamic capability"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Agent ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskTargetComponent ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_cp ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasReachableByAgent ; swrl:argument1 hrca:var_cp ; swrl:argument2 hrca:var_ag ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasDynamicCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ] ) .
+
+# R23–R25 | Task eligibility
+# ----------------------------------------------------------------------
+
+hrca:R23 a swrl:Imp ;
+    rdfs:label "R23" ;
+    rdfs:comment "Human task eligibility"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Agent ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasStaticCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasDynamicCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:SafeStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:canPerformTask ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ] ) .
+
+hrca:R24 a swrl:Imp ;
+    rdfs:label "R24" ;
+    rdfs:comment "Human task eligibility"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Agent ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasStaticCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasDynamicCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasHumanStatus ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:AlertStatus ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:canPerformTask ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ] ) .
+
+hrca:R25 a swrl:Imp ;
+    rdfs:label "R25" ;
+    rdfs:comment "Robot task eligibility"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Agent ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Robot ; swrl:argument1 hrca:var_ag ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasStaticCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasDynamicCapability ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:canPerformTask ; swrl:argument1 hrca:var_ag ; swrl:argument2 hrca:var_tk ] ) .
+
+# R26–R37 | Action templates and robot capability
+# ----------------------------------------------------------------------
+
+hrca:R26 a swrl:Imp ;
+    rdfs:label "R26" ;
+    rdfs:comment "Place template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Place ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Place ] ) .
+
+hrca:R27 a swrl:Imp ;
+    rdfs:label "R27" ;
+    rdfs:comment "Insert template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Insert ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Insert ] ) .
+
+hrca:R28 a swrl:Imp ;
+    rdfs:label "R28" ;
+    rdfs:comment "Align template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Align ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Align ] ) .
+
+hrca:R29 a swrl:Imp ;
+    rdfs:label "R29" ;
+    rdfs:comment "Mate template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Mate ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Mate ] ) .
+
+hrca:R30 a swrl:Imp ;
+    rdfs:label "R30" ;
+    rdfs:comment "Slide template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Slide ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Slide ] ) .
+
+hrca:R31 a swrl:Imp ;
+    rdfs:label "R31" ;
+    rdfs:comment "Screw template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Screw ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Screw ] ) .
+
+hrca:R32 a swrl:Imp ;
+    rdfs:label "R32" ;
+    rdfs:comment "Nut template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Nut ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Nut ] ) .
+
+hrca:R33 a swrl:Imp ;
+    rdfs:label "R33" ;
+    rdfs:comment "Rivet template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Rivet ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Rivet ] ) .
+
+hrca:R34 a swrl:Imp ;
+    rdfs:label "R34" ;
+    rdfs:comment "Clip template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Clip ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Clip ] ) .
+
+hrca:R35 a swrl:Imp ;
+    rdfs:label "R35" ;
+    rdfs:comment "Glue template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Glue ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Glue ] ) .
+
+hrca:R36 a swrl:Imp ;
+    rdfs:label "R36" ;
+    rdfs:comment "Weld template"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasTaskKeyAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:KA_Weld ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasActionTemplate ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:AAT_Weld ] ) .
+
+hrca:R37 a swrl:Imp ;
+    rdfs:label "R37" ;
+    rdfs:comment "Robot capability for actions within human-executable tasks"@en ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Human ; swrl:argument1 hrca:var_hm ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Task ; swrl:argument1 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:canPerformTask ; swrl:argument1 hrca:var_hm ; swrl:argument2 hrca:var_tk ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasAction ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_at ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Action ; swrl:argument1 hrca:var_at ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:requiresActionSkill ; swrl:argument1 hrca:var_at ; swrl:argument2 hrca:var_sk ]
+        [ a swrl:ClassAtom ; swrl:classPredicate hrca:Robot ; swrl:argument1 hrca:var_rb ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasSkill ; swrl:argument1 hrca:var_rb ; swrl:argument2 hrca:var_sk ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:requiresWeight ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_w ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasMaxPayload ; swrl:argument1 hrca:var_rb ; swrl:argument2 hrca:var_p ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_p hrca:var_w ) ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:requiresWidth ; swrl:argument1 hrca:var_tk ; swrl:argument2 hrca:var_b ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate hrca:hasMaxWidth ; swrl:argument1 hrca:var_rb ; swrl:argument2 hrca:var_m ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( hrca:var_m hrca:var_b ) ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:hasDynamicCapability ; swrl:argument1 hrca:var_rb ; swrl:argument2 hrca:var_tk ]
+    ) ;
+    swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate hrca:canPerformAction ; swrl:argument1 hrca:var_rb ; swrl:argument2 hrca:var_at ] ) .

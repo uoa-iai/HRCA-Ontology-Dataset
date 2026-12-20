@@ -1,0 +1,4671 @@
+{
+  "N": 100,
+  "profile_metadata": {
+    "ProfileID": "G11",
+    "TopologyClass": "Shallow-wide",
+    "OSLevel": "Low",
+    "CVLevel": "High",
+    "FlexibilityLevel": "High",
+    "AssistanceLevel": "High",
+    "EventStage": "S3",
+    "EventType": "E1",
+    "DatasetSeed": null,
+    "ActualAverageFlexibility": 1.7,
+    "ActualRobotPreAssistRatio": 0.75,
+    "DirectEdgeCount": 83,
+    "TransitiveRelationCount": 726,
+    "ActualOrderStrength": 0.14666666666666667,
+    "CriticalPathLength": 266.389,
+    "DurationCV": 0.5116001344086332,
+    "GraphDepth": 36,
+    "MaxLayerWidth": 17,
+    "UniqueTopologicalOrder": false,
+    "TransitiveReductionEdgeCount": 83,
+    "JoinNodeCount": 0,
+    "ForkNodeCount": 0
+  },
+  "tasks": [
+    {
+      "ProfileID": "G11",
+      "TaskID": "T1",
+      "KeyComponent": "Body",
+      "KeyAction": "Place",
+      "TargetRelation": "On",
+      "ReferenceComponent": "Workbench",
+      "MainParameters": "(353, 38)",
+      "CycleTime": 2.241,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T2",
+      "KeyComponent": "O-ring1",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat1",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.773,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.535,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T2",
+          "AtomicActionID": "AA_T2_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.845,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T2",
+          "AtomicActionID": "AA_T2_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.845,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T2",
+          "AtomicActionID": "AA_T2_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.845,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T3",
+      "KeyComponent": "O-ring2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat2",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 4.016,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.484,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T3",
+          "AtomicActionID": "AA_T3_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.828,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T3",
+          "AtomicActionID": "AA_T3_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.828,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T3",
+          "AtomicActionID": "AA_T3_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.828,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T4",
+      "KeyComponent": "O-ring3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "End Cap",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.446,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.649,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T4",
+          "AtomicActionID": "AA_T4_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.883,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T4",
+          "AtomicActionID": "AA_T4_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.883,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T4",
+          "AtomicActionID": "AA_T4_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.883,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T5",
+      "KeyComponent": "Seat1",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 9.742,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.531,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T5",
+          "AtomicActionID": "AA_T5_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.177,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T5",
+          "AtomicActionID": "AA_T5_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.177,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T5",
+          "AtomicActionID": "AA_T5_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.177,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T6",
+      "KeyComponent": "Stem",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(8.0, 9.5, 1.0)",
+      "CycleTime": 9.723,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.409,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T6",
+          "AtomicActionID": "AA_T6_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.803,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T6",
+          "AtomicActionID": "AA_T6_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.803,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T6",
+          "AtomicActionID": "AA_T6_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.803,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T7",
+      "KeyComponent": "Ball",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(22.5, 25, 10)",
+      "CycleTime": 9.6,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.103,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T7",
+          "AtomicActionID": "AA_T7_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.701,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T7",
+          "AtomicActionID": "AA_T7_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.701,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T7",
+          "AtomicActionID": "AA_T7_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.701,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T8",
+      "KeyComponent": "Seat2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.28,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.372,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T8",
+          "AtomicActionID": "AA_T8_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.124,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T8",
+          "AtomicActionID": "AA_T8_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.124,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T8",
+          "AtomicActionID": "AA_T8_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.124,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T9",
+      "KeyComponent": "End Cap",
+      "KeyAction": "Screw",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(100.5, 33.3, 0.2, M22)",
+      "CycleTime": 12.959,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.321,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T9",
+          "AtomicActionID": "AA_T9_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.107,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T9",
+          "AtomicActionID": "AA_T9_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.107,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T9",
+          "AtomicActionID": "AA_T9_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.107,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T10",
+      "KeyComponent": "Gland",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 12.5, 5.0)",
+      "CycleTime": 3.057,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.685,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T10",
+          "AtomicActionID": "AA_T10_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.895,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T10",
+          "AtomicActionID": "AA_T10_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.895,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T10",
+          "AtomicActionID": "AA_T10_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.895,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T11",
+      "KeyComponent": "Handle",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(24, 65.5, 1.0)",
+      "CycleTime": 3.693,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.612,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T11",
+          "AtomicActionID": "AA_T11_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.204,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T11",
+          "AtomicActionID": "AA_T11_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.204,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T11",
+          "AtomicActionID": "AA_T11_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.204,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T12",
+      "KeyComponent": "Washer",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(1.5, 14.3, 1.0)",
+      "CycleTime": 3.919,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.172,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T12",
+          "AtomicActionID": "AA_T12_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.724,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T12",
+          "AtomicActionID": "AA_T12_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.724,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T12",
+          "AtomicActionID": "AA_T12_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.724,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T13",
+      "KeyComponent": "Nut",
+      "KeyAction": "Screw",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(4.5, 13, 0.2, M8)",
+      "CycleTime": 13.124,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.933,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T13",
+          "AtomicActionID": "AA_T13_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.311,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T13",
+          "AtomicActionID": "AA_T13_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.311,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T13",
+          "AtomicActionID": "AA_T13_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.311,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T14",
+      "KeyComponent": "Stopper",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 4.8, 5.0)",
+      "CycleTime": 9.248,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.421,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T14",
+          "AtomicActionID": "AA_T14_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.807,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T14",
+          "AtomicActionID": "AA_T14_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.807,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T14",
+          "AtomicActionID": "AA_T14_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.807,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T15",
+      "KeyComponent": "Seat1",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.269,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T16",
+      "KeyComponent": "Seat2",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.002,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T17",
+      "KeyComponent": "End Cap",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(100.5, 33.3)",
+      "CycleTime": 6.632,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T18",
+      "KeyComponent": "Body_2",
+      "KeyAction": "Place",
+      "TargetRelation": "On",
+      "ReferenceComponent": "Workbench",
+      "MainParameters": "(353, 38)",
+      "CycleTime": 4.975,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T19",
+      "KeyComponent": "O-ring1_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat1",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.023,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.664,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T19",
+          "AtomicActionID": "AA_T19_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.888,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T19",
+          "AtomicActionID": "AA_T19_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.888,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T19",
+          "AtomicActionID": "AA_T19_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.888,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T20",
+      "KeyComponent": "O-ring2_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat2",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.588,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.96,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T20",
+          "AtomicActionID": "AA_T20_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.32,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T20",
+          "AtomicActionID": "AA_T20_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.32,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T20",
+          "AtomicActionID": "AA_T20_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.32,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T21",
+      "KeyComponent": "O-ring3_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "End Cap",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.357,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.625,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T21",
+          "AtomicActionID": "AA_T21_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.875,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T21",
+          "AtomicActionID": "AA_T21_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.875,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T21",
+          "AtomicActionID": "AA_T21_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.875,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T22",
+      "KeyComponent": "Seat1_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.13,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.841,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T22",
+          "AtomicActionID": "AA_T22_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.947,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T22",
+          "AtomicActionID": "AA_T22_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.947,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T22",
+          "AtomicActionID": "AA_T22_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.947,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T23",
+      "KeyComponent": "Stem_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(8.0, 9.5, 1.0)",
+      "CycleTime": 3.822,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.616,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T23",
+          "AtomicActionID": "AA_T23_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.872,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T23",
+          "AtomicActionID": "AA_T23_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.872,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T23",
+          "AtomicActionID": "AA_T23_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.872,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T24",
+      "KeyComponent": "Ball_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(22.5, 25, 10)",
+      "CycleTime": 9.132,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.411,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T24",
+          "AtomicActionID": "AA_T24_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.137,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T24",
+          "AtomicActionID": "AA_T24_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.137,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T24",
+          "AtomicActionID": "AA_T24_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.137,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T25",
+      "KeyComponent": "Seat2_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.388,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.877,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T25",
+          "AtomicActionID": "AA_T25_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.959,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T25",
+          "AtomicActionID": "AA_T25_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.959,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T25",
+          "AtomicActionID": "AA_T25_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.959,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T26",
+      "KeyComponent": "End Cap_2",
+      "KeyAction": "Screw",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(100.5, 33.3, 0.2, M22)",
+      "CycleTime": 13.911,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.25,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T26",
+          "AtomicActionID": "AA_T26_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.75,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T26",
+          "AtomicActionID": "AA_T26_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.75,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T26",
+          "AtomicActionID": "AA_T26_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.75,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T27",
+      "KeyComponent": "Gland_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 12.5, 5.0)",
+      "CycleTime": 9.126,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.145,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T27",
+          "AtomicActionID": "AA_T27_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.715,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T27",
+          "AtomicActionID": "AA_T27_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.715,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T27",
+          "AtomicActionID": "AA_T27_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.715,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T28",
+      "KeyComponent": "Handle_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(24, 65.5, 1.0)",
+      "CycleTime": 9.69,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.795,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T28",
+          "AtomicActionID": "AA_T28_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.265,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T28",
+          "AtomicActionID": "AA_T28_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.265,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T28",
+          "AtomicActionID": "AA_T28_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.265,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T29",
+      "KeyComponent": "Washer_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(1.5, 14.3, 1.0)",
+      "CycleTime": 9.996,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.981,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T29",
+          "AtomicActionID": "AA_T29_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.327,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T29",
+          "AtomicActionID": "AA_T29_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.327,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T29",
+          "AtomicActionID": "AA_T29_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.327,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T30",
+      "KeyComponent": "Nut_2",
+      "KeyAction": "Screw",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(4.5, 13, 0.2, M8)",
+      "CycleTime": 13.723,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.849,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T30",
+          "AtomicActionID": "AA_T30_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.283,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T30",
+          "AtomicActionID": "AA_T30_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.283,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T30",
+          "AtomicActionID": "AA_T30_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.283,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T31",
+      "KeyComponent": "Stopper_2",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 4.8, 5.0)",
+      "CycleTime": 9.414,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.498,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T31",
+          "AtomicActionID": "AA_T31_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.166,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T31",
+          "AtomicActionID": "AA_T31_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.166,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T31",
+          "AtomicActionID": "AA_T31_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.166,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T32",
+      "KeyComponent": "Seat1_2",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.568,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T33",
+      "KeyComponent": "Seat2_2",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 6.992,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T34",
+      "KeyComponent": "End Cap_2",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(100.5, 33.3)",
+      "CycleTime": 3.366,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T35",
+      "KeyComponent": "Body_3",
+      "KeyAction": "Place",
+      "TargetRelation": "On",
+      "ReferenceComponent": "Workbench",
+      "MainParameters": "(353, 38)",
+      "CycleTime": 4.991,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T36",
+      "KeyComponent": "O-ring1_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat1",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.295,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.541,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T36",
+          "AtomicActionID": "AA_T36_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.847,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T36",
+          "AtomicActionID": "AA_T36_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.847,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T36",
+          "AtomicActionID": "AA_T36_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.847,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T37",
+      "KeyComponent": "O-ring2_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat2",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.804,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.387,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T37",
+          "AtomicActionID": "AA_T37_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.129,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T37",
+          "AtomicActionID": "AA_T37_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.129,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T37",
+          "AtomicActionID": "AA_T37_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.129,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T38",
+      "KeyComponent": "O-ring3_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "End Cap",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.205,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.004,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T38",
+          "AtomicActionID": "AA_T38_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.668,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T38",
+          "AtomicActionID": "AA_T38_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.668,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T38",
+          "AtomicActionID": "AA_T38_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.668,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T39",
+      "KeyComponent": "Seat1_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 9.021,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.247,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T39",
+          "AtomicActionID": "AA_T39_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.749,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T39",
+          "AtomicActionID": "AA_T39_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.749,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T39",
+          "AtomicActionID": "AA_T39_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.749,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T40",
+      "KeyComponent": "Stem_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(8.0, 9.5, 1.0)",
+      "CycleTime": 3.642,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.642,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T40",
+          "AtomicActionID": "AA_T40_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.214,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T40",
+          "AtomicActionID": "AA_T40_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.214,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T40",
+          "AtomicActionID": "AA_T40_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.214,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T41",
+      "KeyComponent": "Ball_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(22.5, 25, 10)",
+      "CycleTime": 3.282,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.306,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T41",
+          "AtomicActionID": "AA_T41_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.102,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T41",
+          "AtomicActionID": "AA_T41_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.102,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T41",
+          "AtomicActionID": "AA_T41_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.102,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T42",
+      "KeyComponent": "Seat2_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 9.488,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.198,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T42",
+          "AtomicActionID": "AA_T42_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.066,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T42",
+          "AtomicActionID": "AA_T42_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.066,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T42",
+          "AtomicActionID": "AA_T42_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.066,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T43",
+      "KeyComponent": "End Cap_3",
+      "KeyAction": "Screw",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(100.5, 33.3, 0.2, M22)",
+      "CycleTime": 7.756,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.544,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T43",
+          "AtomicActionID": "AA_T43_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.848,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T43",
+          "AtomicActionID": "AA_T43_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.848,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T43",
+          "AtomicActionID": "AA_T43_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.848,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T44",
+      "KeyComponent": "Gland_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 12.5, 5.0)",
+      "CycleTime": 3.829,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.181,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T44",
+          "AtomicActionID": "AA_T44_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.727,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T44",
+          "AtomicActionID": "AA_T44_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.727,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T44",
+          "AtomicActionID": "AA_T44_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.727,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T45",
+      "KeyComponent": "Handle_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(24, 65.5, 1.0)",
+      "CycleTime": 3.172,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.123,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T45",
+          "AtomicActionID": "AA_T45_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.041,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T45",
+          "AtomicActionID": "AA_T45_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.041,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T45",
+          "AtomicActionID": "AA_T45_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.041,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T46",
+      "KeyComponent": "Washer_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(1.5, 14.3, 1.0)",
+      "CycleTime": 3.873,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.841,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T46",
+          "AtomicActionID": "AA_T46_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.947,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T46",
+          "AtomicActionID": "AA_T46_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.947,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T46",
+          "AtomicActionID": "AA_T46_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.947,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T47",
+      "KeyComponent": "Nut_3",
+      "KeyAction": "Screw",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(4.5, 13, 0.2, M8)",
+      "CycleTime": 7.353,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.081,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T47",
+          "AtomicActionID": "AA_T47_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.027,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T47",
+          "AtomicActionID": "AA_T47_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.027,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T47",
+          "AtomicActionID": "AA_T47_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.027,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T48",
+      "KeyComponent": "Stopper_3",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 4.8, 5.0)",
+      "CycleTime": 3.629,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.43,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T48",
+          "AtomicActionID": "AA_T48_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.81,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T48",
+          "AtomicActionID": "AA_T48_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.81,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T48",
+          "AtomicActionID": "AA_T48_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.81,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T49",
+      "KeyComponent": "Seat1_3",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 6.73,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T50",
+      "KeyComponent": "Seat2_3",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 6.758,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T51",
+      "KeyComponent": "End Cap_3",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(100.5, 33.3)",
+      "CycleTime": 6.805,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T52",
+      "KeyComponent": "Body_4",
+      "KeyAction": "Place",
+      "TargetRelation": "On",
+      "ReferenceComponent": "Workbench",
+      "MainParameters": "(353, 38)",
+      "CycleTime": 2.119,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T53",
+      "KeyComponent": "O-ring1_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat1",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.466,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.418,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T53",
+          "AtomicActionID": "AA_T53_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.806,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T53",
+          "AtomicActionID": "AA_T53_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.806,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T53",
+          "AtomicActionID": "AA_T53_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.806,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T54",
+      "KeyComponent": "O-ring2_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat2",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.126,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.117,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T54",
+          "AtomicActionID": "AA_T54_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.039,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T54",
+          "AtomicActionID": "AA_T54_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.039,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T54",
+          "AtomicActionID": "AA_T54_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.039,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T55",
+      "KeyComponent": "O-ring3_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "End Cap",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.143,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.327,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T55",
+          "AtomicActionID": "AA_T55_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.109,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T55",
+          "AtomicActionID": "AA_T55_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.109,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T55",
+          "AtomicActionID": "AA_T55_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.109,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T56",
+      "KeyComponent": "Seat1_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.767,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.598,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T56",
+          "AtomicActionID": "AA_T56_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.866,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T56",
+          "AtomicActionID": "AA_T56_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.866,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T56",
+          "AtomicActionID": "AA_T56_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.866,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T57",
+      "KeyComponent": "Stem_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(8.0, 9.5, 1.0)",
+      "CycleTime": 9.43,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.934,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T57",
+          "AtomicActionID": "AA_T57_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.978,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T57",
+          "AtomicActionID": "AA_T57_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.978,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T57",
+          "AtomicActionID": "AA_T57_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.978,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T58",
+      "KeyComponent": "Ball_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(22.5, 25, 10)",
+      "CycleTime": 9.746,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.694,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T58",
+          "AtomicActionID": "AA_T58_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.898,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T58",
+          "AtomicActionID": "AA_T58_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.898,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T58",
+          "AtomicActionID": "AA_T58_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.898,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T59",
+      "KeyComponent": "Seat2_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 9.001,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.69,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T59",
+          "AtomicActionID": "AA_T59_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.23,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T59",
+          "AtomicActionID": "AA_T59_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.23,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T59",
+          "AtomicActionID": "AA_T59_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.23,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T60",
+      "KeyComponent": "End Cap_4",
+      "KeyAction": "Screw",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(100.5, 33.3, 0.2, M22)",
+      "CycleTime": 13.799,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.438,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T60",
+          "AtomicActionID": "AA_T60_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.146,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T60",
+          "AtomicActionID": "AA_T60_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.146,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T60",
+          "AtomicActionID": "AA_T60_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.146,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T61",
+      "KeyComponent": "Gland_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 12.5, 5.0)",
+      "CycleTime": 9.336,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.327,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T61",
+          "AtomicActionID": "AA_T61_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.109,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T61",
+          "AtomicActionID": "AA_T61_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.109,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T61",
+          "AtomicActionID": "AA_T61_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.109,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T62",
+      "KeyComponent": "Handle_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(24, 65.5, 1.0)",
+      "CycleTime": 3.775,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.756,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T62",
+          "AtomicActionID": "AA_T62_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.252,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T62",
+          "AtomicActionID": "AA_T62_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.252,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T62",
+          "AtomicActionID": "AA_T62_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.252,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T63",
+      "KeyComponent": "Washer_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(1.5, 14.3, 1.0)",
+      "CycleTime": 9.372,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.492,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T63",
+          "AtomicActionID": "AA_T63_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.164,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T63",
+          "AtomicActionID": "AA_T63_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.164,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T63",
+          "AtomicActionID": "AA_T63_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.164,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T64",
+      "KeyComponent": "Nut_4",
+      "KeyAction": "Screw",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(4.5, 13, 0.2, M8)",
+      "CycleTime": 13.999,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.061,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T64",
+          "AtomicActionID": "AA_T64_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.687,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T64",
+          "AtomicActionID": "AA_T64_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.687,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T64",
+          "AtomicActionID": "AA_T64_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.687,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T65",
+      "KeyComponent": "Stopper_4",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 4.8, 5.0)",
+      "CycleTime": 3.616,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.1,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T65",
+          "AtomicActionID": "AA_T65_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.7,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T65",
+          "AtomicActionID": "AA_T65_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.7,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T65",
+          "AtomicActionID": "AA_T65_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.7,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T66",
+      "KeyComponent": "Seat1_4",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 6.41,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T67",
+      "KeyComponent": "Seat2_4",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.046,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T68",
+      "KeyComponent": "End Cap_4",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(100.5, 33.3)",
+      "CycleTime": 3.462,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T69",
+      "KeyComponent": "Body_5",
+      "KeyAction": "Place",
+      "TargetRelation": "On",
+      "ReferenceComponent": "Workbench",
+      "MainParameters": "(353, 38)",
+      "CycleTime": 2.306,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T70",
+      "KeyComponent": "O-ring1_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat1",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.527,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.484,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T70",
+          "AtomicActionID": "AA_T70_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.828,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T70",
+          "AtomicActionID": "AA_T70_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.828,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T70",
+          "AtomicActionID": "AA_T70_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.828,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T71",
+      "KeyComponent": "O-ring2_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat2",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.403,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.481,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T71",
+          "AtomicActionID": "AA_T71_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.827,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T71",
+          "AtomicActionID": "AA_T71_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.827,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T71",
+          "AtomicActionID": "AA_T71_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.827,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T72",
+      "KeyComponent": "O-ring3_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "End Cap",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.933,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.778,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T72",
+          "AtomicActionID": "AA_T72_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.926,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T72",
+          "AtomicActionID": "AA_T72_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.926,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T72",
+          "AtomicActionID": "AA_T72_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.926,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T73",
+      "KeyComponent": "Seat1_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 9.499,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.766,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T73",
+          "AtomicActionID": "AA_T73_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.922,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T73",
+          "AtomicActionID": "AA_T73_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.922,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T73",
+          "AtomicActionID": "AA_T73_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.922,
+          "Robot": "Robot1",
+          "Role": "Direct execution or pre-assist"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T74",
+      "KeyComponent": "Stem_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(8.0, 9.5, 1.0)",
+      "CycleTime": 9.628,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.136,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T74",
+          "AtomicActionID": "AA_T74_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.712,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T74",
+          "AtomicActionID": "AA_T74_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.712,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T74",
+          "AtomicActionID": "AA_T74_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.712,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T75",
+      "KeyComponent": "Ball_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(22.5, 25, 10)",
+      "CycleTime": 9.031,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.349,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T75",
+          "AtomicActionID": "AA_T75_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.783,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T75",
+          "AtomicActionID": "AA_T75_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.783,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T75",
+          "AtomicActionID": "AA_T75_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.783,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T76",
+      "KeyComponent": "Seat2_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 9.785,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.696,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T76",
+          "AtomicActionID": "AA_T76_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.232,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T76",
+          "AtomicActionID": "AA_T76_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.232,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T76",
+          "AtomicActionID": "AA_T76_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.232,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T77",
+      "KeyComponent": "End Cap_5",
+      "KeyAction": "Screw",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(100.5, 33.3, 0.2, M22)",
+      "CycleTime": 13.841,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.115,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T77",
+          "AtomicActionID": "AA_T77_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.705,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T77",
+          "AtomicActionID": "AA_T77_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.705,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T77",
+          "AtomicActionID": "AA_T77_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.705,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T78",
+      "KeyComponent": "Gland_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 12.5, 5.0)",
+      "CycleTime": 9.837,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.067,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T78",
+          "AtomicActionID": "AA_T78_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.689,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T78",
+          "AtomicActionID": "AA_T78_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.689,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T78",
+          "AtomicActionID": "AA_T78_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.689,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T79",
+      "KeyComponent": "Handle_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(24, 65.5, 1.0)",
+      "CycleTime": 3.256,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.597,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T79",
+          "AtomicActionID": "AA_T79_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.199,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T79",
+          "AtomicActionID": "AA_T79_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.199,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T79",
+          "AtomicActionID": "AA_T79_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.199,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T80",
+      "KeyComponent": "Washer_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(1.5, 14.3, 1.0)",
+      "CycleTime": 3.221,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.034,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T80",
+          "AtomicActionID": "AA_T80_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.678,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T80",
+          "AtomicActionID": "AA_T80_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.678,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T80",
+          "AtomicActionID": "AA_T80_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.678,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T81",
+      "KeyComponent": "Nut_5",
+      "KeyAction": "Screw",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(4.5, 13, 0.2, M8)",
+      "CycleTime": 7.316,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.861,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T81",
+          "AtomicActionID": "AA_T81_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.287,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T81",
+          "AtomicActionID": "AA_T81_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.287,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T81",
+          "AtomicActionID": "AA_T81_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.287,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T82",
+      "KeyComponent": "Stopper_5",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 4.8, 5.0)",
+      "CycleTime": 3.329,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.598,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T82",
+          "AtomicActionID": "AA_T82_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.866,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T82",
+          "AtomicActionID": "AA_T82_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.866,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T82",
+          "AtomicActionID": "AA_T82_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.866,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T83",
+      "KeyComponent": "Seat1_5",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.422,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T84",
+      "KeyComponent": "Seat2_5",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 6.793,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T85",
+      "KeyComponent": "End Cap_5",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(100.5, 33.3)",
+      "CycleTime": 3.195,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T86",
+      "KeyComponent": "Body_6",
+      "KeyAction": "Place",
+      "TargetRelation": "On",
+      "ReferenceComponent": "Workbench",
+      "MainParameters": "(353, 38)",
+      "CycleTime": 2.012,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T87",
+      "KeyComponent": "O-ring1_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat1",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.955,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.828,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T87",
+          "AtomicActionID": "AA_T87_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.276,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T87",
+          "AtomicActionID": "AA_T87_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.276,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T87",
+          "AtomicActionID": "AA_T87_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.276,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T88",
+      "KeyComponent": "O-ring2_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Seat2",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 9.685,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.427,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T88",
+          "AtomicActionID": "AA_T88_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.809,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T88",
+          "AtomicActionID": "AA_T88_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.809,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T88",
+          "AtomicActionID": "AA_T88_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.809,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T89",
+      "KeyComponent": "O-ring3_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "End Cap",
+      "MainParameters": "(1.5, 0.1, 15)",
+      "CycleTime": 3.01,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.633,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T89",
+          "AtomicActionID": "AA_T89_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.211,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T89",
+          "AtomicActionID": "AA_T89_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.211,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T89",
+          "AtomicActionID": "AA_T89_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.211,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T90",
+      "KeyComponent": "Seat1_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.88,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.573,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T90",
+          "AtomicActionID": "AA_T90_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.191,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T90",
+          "AtomicActionID": "AA_T90_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.191,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T90",
+          "AtomicActionID": "AA_T90_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.191,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T91",
+      "KeyComponent": "Stem_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(8.0, 9.5, 1.0)",
+      "CycleTime": 3.73,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.273,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T91",
+          "AtomicActionID": "AA_T91_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.091,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T91",
+          "AtomicActionID": "AA_T91_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.091,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T91",
+          "AtomicActionID": "AA_T91_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.091,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T92",
+      "KeyComponent": "Ball_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(22.5, 25, 10)",
+      "CycleTime": 9.685,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.672,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T92",
+          "AtomicActionID": "AA_T92_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.224,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T92",
+          "AtomicActionID": "AA_T92_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.224,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T92",
+          "AtomicActionID": "AA_T92_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.224,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T93",
+      "KeyComponent": "Seat2_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.166,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.202,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T93",
+          "AtomicActionID": "AA_T93_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.734,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T93",
+          "AtomicActionID": "AA_T93_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.734,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T93",
+          "AtomicActionID": "AA_T93_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.734,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T94",
+      "KeyComponent": "End Cap_6",
+      "KeyAction": "Screw",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(100.5, 33.3, 0.2, M22)",
+      "CycleTime": 12.966,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.009,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T94",
+          "AtomicActionID": "AA_T94_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.003,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T94",
+          "AtomicActionID": "AA_T94_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.003,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T94",
+          "AtomicActionID": "AA_T94_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.003,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T95",
+      "KeyComponent": "Gland_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 12.5, 5.0)",
+      "CycleTime": 3.499,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.783,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T95",
+          "AtomicActionID": "AA_T95_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.261,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T95",
+          "AtomicActionID": "AA_T95_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.261,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T95",
+          "AtomicActionID": "AA_T95_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.261,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T96",
+      "KeyComponent": "Handle_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(24, 65.5, 1.0)",
+      "CycleTime": 9.55,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T97",
+      "KeyComponent": "Washer_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(1.5, 14.3, 1.0)",
+      "CycleTime": 8.954,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T98",
+      "KeyComponent": "Nut_6",
+      "KeyAction": "Screw",
+      "TargetRelation": "Onto",
+      "ReferenceComponent": "Stem",
+      "MainParameters": "(4.5, 13, 0.2, M8)",
+      "CycleTime": 7.325,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.505,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G11",
+          "TaskID": "T98",
+          "AtomicActionID": "AA_T98_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.835,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T98",
+          "AtomicActionID": "AA_T98_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.835,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        },
+        {
+          "ProfileID": "G11",
+          "TaskID": "T98",
+          "AtomicActionID": "AA_T98_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.835,
+          "Robot": "Robot1",
+          "Role": "Pre-assist/support"
+        }
+      ]
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T99",
+      "KeyComponent": "Stopper_6",
+      "KeyAction": "Insert",
+      "TargetRelation": "Into",
+      "ReferenceComponent": "Body",
+      "MainParameters": "(3.0, 4.8, 5.0)",
+      "CycleTime": 9.07,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G11",
+      "TaskID": "T100",
+      "KeyComponent": "Seat1_6",
+      "KeyAction": "Apply",
+      "TargetRelation": "Outer Surface",
+      "ReferenceComponent": "Grease",
+      "MainParameters": "(1.5, 23, 1.0)",
+      "CycleTime": 3.45,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    }
+  ],
+  "edges": [
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T1",
+      "Successor": "T2"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T2",
+      "Successor": "T3"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T3",
+      "Successor": "T4"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T4",
+      "Successor": "T13"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T5",
+      "Successor": "T6"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T6",
+      "Successor": "T7"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T7",
+      "Successor": "T8"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T9",
+      "Successor": "T10"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T10",
+      "Successor": "T11"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T11",
+      "Successor": "T12"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T13",
+      "Successor": "T14"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T14",
+      "Successor": "T15"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T15",
+      "Successor": "T16"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T16",
+      "Successor": "T25"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T17",
+      "Successor": "T18"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T18",
+      "Successor": "T19"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T19",
+      "Successor": "T20"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T21",
+      "Successor": "T22"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T22",
+      "Successor": "T23"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T23",
+      "Successor": "T24"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T25",
+      "Successor": "T26"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T26",
+      "Successor": "T27"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T27",
+      "Successor": "T28"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T28",
+      "Successor": "T37"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T29",
+      "Successor": "T30"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T30",
+      "Successor": "T31"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T31",
+      "Successor": "T32"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T33",
+      "Successor": "T34"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T34",
+      "Successor": "T35"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T35",
+      "Successor": "T36"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T37",
+      "Successor": "T38"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T38",
+      "Successor": "T39"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T39",
+      "Successor": "T40"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T40",
+      "Successor": "T49"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T41",
+      "Successor": "T42"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T42",
+      "Successor": "T43"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T43",
+      "Successor": "T44"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T45",
+      "Successor": "T46"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T46",
+      "Successor": "T47"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T47",
+      "Successor": "T48"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T49",
+      "Successor": "T50"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T50",
+      "Successor": "T51"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T51",
+      "Successor": "T52"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T52",
+      "Successor": "T61"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T53",
+      "Successor": "T54"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T54",
+      "Successor": "T55"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T55",
+      "Successor": "T56"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T57",
+      "Successor": "T58"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T58",
+      "Successor": "T59"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T59",
+      "Successor": "T60"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T61",
+      "Successor": "T62"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T62",
+      "Successor": "T63"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T63",
+      "Successor": "T64"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T64",
+      "Successor": "T73"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T65",
+      "Successor": "T66"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T66",
+      "Successor": "T67"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T67",
+      "Successor": "T68"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T69",
+      "Successor": "T70"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T70",
+      "Successor": "T71"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T71",
+      "Successor": "T72"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T73",
+      "Successor": "T74"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T74",
+      "Successor": "T75"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T75",
+      "Successor": "T76"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T76",
+      "Successor": "T85"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T77",
+      "Successor": "T78"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T78",
+      "Successor": "T79"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T79",
+      "Successor": "T80"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T81",
+      "Successor": "T82"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T82",
+      "Successor": "T83"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T83",
+      "Successor": "T84"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T85",
+      "Successor": "T86"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T86",
+      "Successor": "T87"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T87",
+      "Successor": "T88"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T88",
+      "Successor": "T97"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T89",
+      "Successor": "T90"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T90",
+      "Successor": "T91"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T91",
+      "Successor": "T92"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T93",
+      "Successor": "T94"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T94",
+      "Successor": "T95"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T95",
+      "Successor": "T96"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T97",
+      "Successor": "T98"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T98",
+      "Successor": "T99"
+    },
+    {
+      "ProfileID": "G11",
+      "Predecessor": "T99",
+      "Successor": "T100"
+    }
+  ]
+}

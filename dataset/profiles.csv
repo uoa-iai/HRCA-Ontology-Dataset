@@ -1,0 +1,13 @@
+ProfileID,Tasks,Edges,TopologyClass,OSLevel,CVLevel,FlexibilityLevel,AssistanceLevel,EventStage,EventType,RobotEligibleCount,ConfiguredSupport,CriticalPath_s
+G1,30,23,Shallow-wide,Low,Low,Low,Low,S1,E1,6,8,71.53
+G2,30,23,Shallow-wide,Low,High,High,High,S2,E2,21,22,69.294
+G3,30,29,Deep-narrow,High,Low,Low,Low,S3,E3,6,8,183.076
+G4,30,38,Interconnected,Medium,Low,High,Medium,S2,E1,21,15,55.8094
+G5,50,49,Interconnected,Medium,Medium,Medium,Medium,S1,E1,20,25,163.802
+G6,50,225,Interconnected,High,Low,Medium,High,S2,E2,20,38,66.399
+G7,50,49,Interconnected,Medium,Medium,High,High,S1,E2,35,38,144.533
+G8,50,56,Deep-narrow,High,High,High,High,S1,E2,35,38,309.7865
+G9,50,55,Shallow-wide,Low,Medium,Medium,Low,S3,E3,20,12,67.7936
+G10,100,99,Deep-narrow,High,Low,Low,Low,S2,E3,20,25,610.102
+G11,100,83,Shallow-wide,Low,High,High,High,S3,E1,70,75,266.389
+G12,100,900,Interconnected,High,High,High,High,S3,E3,70,75,118.566

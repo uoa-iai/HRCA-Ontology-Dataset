@@ -1,0 +1,1256 @@
+{
+  "N": 30,
+  "profile_metadata": {
+    "ProfileID": "G4",
+    "TopologyClass": "Interconnected",
+    "OSLevel": "Medium",
+    "CVLevel": "Low",
+    "FlexibilityLevel": "High",
+    "AssistanceLevel": "Medium",
+    "EventStage": "S2",
+    "EventType": "E1",
+    "DatasetSeed": 20264553,
+    "ActualAverageFlexibility": 1.7,
+    "ActualRobotPreAssistRatio": 0.5,
+    "DirectEdgeCount": 38,
+    "TransitiveRelationCount": 267,
+    "ActualOrderStrength": 0.6137931034482759,
+    "CriticalPathLength": 55.8094,
+    "DurationCV": 0.05180350697916189,
+    "GraphDepth": 8,
+    "MaxLayerWidth": 4,
+    "UniqueTopologicalOrder": false,
+    "TransitiveReductionEdgeCount": 38,
+    "JoinNodeCount": 4,
+    "ForkNodeCount": 4
+  },
+  "tasks": [
+    {
+      "ProfileID": "G4",
+      "TaskID": "T1",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8684,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T2",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9694,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T3",
+      "KeyComponent": null,
+      "KeyAction": "Screw",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.047,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.1154,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T3",
+          "AtomicActionID": "AA_T3_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.7051333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T3",
+          "AtomicActionID": "AA_T3_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.7051333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T3",
+          "AtomicActionID": "AA_T3_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.7051333333333334,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T4",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8643,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.5423,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T4",
+          "AtomicActionID": "AA_T4_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.8474333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T4",
+          "AtomicActionID": "AA_T4_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.8474333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T4",
+          "AtomicActionID": "AA_T4_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.8474333333333334,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T5",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9069,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.2146,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T5",
+          "AtomicActionID": "AA_T5_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.0715333333333332,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T5",
+          "AtomicActionID": "AA_T5_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.0715333333333332,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T5",
+          "AtomicActionID": "AA_T5_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.0715333333333332,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T6",
+      "KeyComponent": null,
+      "KeyAction": "Apply",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.86,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T7",
+      "KeyComponent": null,
+      "KeyAction": "Apply",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9349,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T8",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0302,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.8443,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T8",
+          "AtomicActionID": "AA_T8_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.2814333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T8",
+          "AtomicActionID": "AA_T8_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.2814333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T8",
+          "AtomicActionID": "AA_T8_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.2814333333333334,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T9",
+      "KeyComponent": null,
+      "KeyAction": "Apply",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9744,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T10",
+      "KeyComponent": null,
+      "KeyAction": "Place",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 5.0,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T11",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9269,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T12",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0474,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.3316,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T12",
+          "AtomicActionID": "AA_T12_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.1105333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T12",
+          "AtomicActionID": "AA_T12_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.1105333333333334,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T12",
+          "AtomicActionID": "AA_T12_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.1105333333333334,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T13",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9535,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T14",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0053,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.7782,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T14",
+          "AtomicActionID": "AA_T14_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.2594,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T14",
+          "AtomicActionID": "AA_T14_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.2594,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T14",
+          "AtomicActionID": "AA_T14_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.2594,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T15",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8544,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.2734,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T15",
+          "AtomicActionID": "AA_T15_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.7578,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T15",
+          "AtomicActionID": "AA_T15_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.7578,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T15",
+          "AtomicActionID": "AA_T15_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.7578,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T16",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9963,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T17",
+      "KeyComponent": null,
+      "KeyAction": "Screw",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0342,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T18",
+      "KeyComponent": null,
+      "KeyAction": "Apply",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9544,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T19",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.001,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.7923,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T19",
+          "AtomicActionID": "AA_T19_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.2641,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T19",
+          "AtomicActionID": "AA_T19_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.2641,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T19",
+          "AtomicActionID": "AA_T19_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.2641,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T20",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8823,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T21",
+      "KeyComponent": null,
+      "KeyAction": "Screw",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0178,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.4016,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T21",
+          "AtomicActionID": "AA_T21_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.1338666666666668,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T21",
+          "AtomicActionID": "AA_T21_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.1338666666666668,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T21",
+          "AtomicActionID": "AA_T21_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.1338666666666668,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T22",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8855,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.46,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T22",
+          "AtomicActionID": "AA_T22_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.82,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T22",
+          "AtomicActionID": "AA_T22_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.82,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T22",
+          "AtomicActionID": "AA_T22_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.82,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T23",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0068,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T24",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.046,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.2787,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T24",
+          "AtomicActionID": "AA_T24_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.7595666666666667,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T24",
+          "AtomicActionID": "AA_T24_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.7595666666666667,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T24",
+          "AtomicActionID": "AA_T24_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.7595666666666667,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T25",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.9755,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Shaft",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 2.7426,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T25",
+          "AtomicActionID": "AA_T25_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 0.9142,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T25",
+          "AtomicActionID": "AA_T25_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 0.9142,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T25",
+          "AtomicActionID": "AA_T25_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 0.9142,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T26",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8813,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": false,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.0378,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T26",
+          "AtomicActionID": "AA_T26_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.0126,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T26",
+          "AtomicActionID": "AA_T26_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.0126,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T26",
+          "AtomicActionID": "AA_T26_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.0126,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T27",
+      "KeyComponent": null,
+      "KeyAction": "Apply",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.869,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.7022,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T27",
+          "AtomicActionID": "AA_T27_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.2340666666666666,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T27",
+          "AtomicActionID": "AA_T27_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.2340666666666666,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T27",
+          "AtomicActionID": "AA_T27_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.2340666666666666,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T28",
+      "KeyComponent": null,
+      "KeyAction": "Screw",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0032,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "Wrench",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T29",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 7.0296,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": false,
+      "RobotSupportDuration": 0.0,
+      "RobotAtomicActions": []
+    },
+    {
+      "ProfileID": "G4",
+      "TaskID": "T30",
+      "KeyComponent": null,
+      "KeyAction": "Insert",
+      "TargetRelation": null,
+      "ReferenceComponent": null,
+      "MainParameters": null,
+      "CycleTime": 6.8794,
+      "ReleaseTime": 0.0,
+      "HumanEligible": true,
+      "RobotEligible": true,
+      "Tool": "None",
+      "AssistTool": "None",
+      "RepetitionCount": 1,
+      "RequiresRobotPreAssist": true,
+      "RobotSupportDuration": 3.7136,
+      "RobotAtomicActions": [
+        {
+          "ProfileID": "G4",
+          "TaskID": "T30",
+          "AtomicActionID": "AA_T30_01_Approach",
+          "SequenceOrder": 1,
+          "AtomicAction": "Approach",
+          "Duration": 1.2378666666666667,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T30",
+          "AtomicActionID": "AA_T30_02_Grasp",
+          "SequenceOrder": 2,
+          "AtomicAction": "Grasp",
+          "Duration": 1.2378666666666667,
+          "Robot": null,
+          "Role": null
+        },
+        {
+          "ProfileID": "G4",
+          "TaskID": "T30",
+          "AtomicActionID": "AA_T30_03_Move",
+          "SequenceOrder": 3,
+          "AtomicAction": "Move",
+          "Duration": 1.2378666666666667,
+          "Robot": null,
+          "Role": null
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T1",
+      "Successor": "T9"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T2",
+      "Successor": "T18"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T3",
+      "Successor": "T26"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T4",
+      "Successor": "T24"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T5",
+      "Successor": "T13"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T6",
+      "Successor": "T11"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T7",
+      "Successor": "T25"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T8",
+      "Successor": "T6"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T9",
+      "Successor": "T23"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T10",
+      "Successor": "T28"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T11",
+      "Successor": "T1"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T11",
+      "Successor": "T2"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T11",
+      "Successor": "T5"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T11",
+      "Successor": "T14"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T13",
+      "Successor": "T30"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T14",
+      "Successor": "T10"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T15",
+      "Successor": "T17"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T16",
+      "Successor": "T22"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T17",
+      "Successor": "T1"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T17",
+      "Successor": "T2"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T17",
+      "Successor": "T5"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T17",
+      "Successor": "T14"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T18",
+      "Successor": "T3"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T19",
+      "Successor": "T16"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T20",
+      "Successor": "T21"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T21",
+      "Successor": "T1"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T21",
+      "Successor": "T2"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T21",
+      "Successor": "T5"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T21",
+      "Successor": "T14"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T22",
+      "Successor": "T1"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T22",
+      "Successor": "T2"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T22",
+      "Successor": "T5"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T22",
+      "Successor": "T14"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T23",
+      "Successor": "T12"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T24",
+      "Successor": "T20"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T25",
+      "Successor": "T15"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T28",
+      "Successor": "T27"
+    },
+    {
+      "ProfileID": "G4",
+      "Predecessor": "T29",
+      "Successor": "T19"
+    }
+  ]
+}
