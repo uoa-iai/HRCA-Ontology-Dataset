@@ -959,7 +959,7 @@ hrca:O_Ring1 a hrca:Component, owl:NamedIndividual ;
     hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
     hrca:hasComponentTool hrca:TL_None ;
     hrca:hasComponentWeight "1.5"^^xsd:decimal ;
-    hrca:hasComponentWidth "0.1"^^xsd:decimal ;
+    hrca:hasComponentWidth "1"^^xsd:decimal ;
     hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
     hrca:hasTaskForComponent hrca:T2 .
 
@@ -972,7 +972,7 @@ hrca:O_Ring2 a hrca:Component, owl:NamedIndividual ;
     hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
     hrca:hasComponentTool hrca:TL_None ;
     hrca:hasComponentWeight "1.5"^^xsd:decimal ;
-    hrca:hasComponentWidth "0.1"^^xsd:decimal ;
+    hrca:hasComponentWidth "1"^^xsd:decimal ;
     hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
     hrca:hasTaskForComponent hrca:T3 .
 
@@ -985,7 +985,7 @@ hrca:O_Ring3 a hrca:Component, owl:NamedIndividual ;
     hrca:hasComponentTimeInterval "8.0"^^xsd:decimal ;
     hrca:hasComponentTool hrca:TL_None ;
     hrca:hasComponentWeight "1.5"^^xsd:decimal ;
-    hrca:hasComponentWidth "0.1"^^xsd:decimal ;
+    hrca:hasComponentWidth "1"^^xsd:decimal ;
     hrca:hasReachableByAgent hrca:Human1, hrca:Robot1 ;
     hrca:hasTaskForComponent hrca:T4 .
 
@@ -1203,7 +1203,7 @@ hrca:T2 a hrca:Task, owl:NamedIndividual ;
     hrca:precedesTask hrca:T5 ;
     hrca:requiresTaskSkill hrca:SK_Insert ;
     hrca:requiresWeight "1.5"^^xsd:decimal ;
-    hrca:requiresWidth "0.1"^^xsd:decimal .
+    hrca:requiresWidth "1"^^xsd:decimal .
 
 hrca:T3 a hrca:Task, owl:NamedIndividual ;
     rdfs:label "T3 / Insert O-ring2"@en ;
@@ -1223,7 +1223,7 @@ hrca:T3 a hrca:Task, owl:NamedIndividual ;
     hrca:precedesTask hrca:T8 ;
     hrca:requiresTaskSkill hrca:SK_Insert ;
     hrca:requiresWeight "1.5"^^xsd:decimal ;
-    hrca:requiresWidth "0.1"^^xsd:decimal .
+    hrca:requiresWidth "1"^^xsd:decimal .
 
 hrca:T4 a hrca:Task, owl:NamedIndividual ;
     rdfs:label "T4 / Insert O-ring3"@en ;
@@ -1243,7 +1243,7 @@ hrca:T4 a hrca:Task, owl:NamedIndividual ;
     hrca:precedesTask hrca:T9 ;
     hrca:requiresTaskSkill hrca:SK_Insert ;
     hrca:requiresWeight "1.5"^^xsd:decimal ;
-    hrca:requiresWidth "0.1"^^xsd:decimal .
+    hrca:requiresWidth "1"^^xsd:decimal .
 
 hrca:T5 a hrca:Task, owl:NamedIndividual ;
     rdfs:label "T5 / Insert Seat1"@en ;
