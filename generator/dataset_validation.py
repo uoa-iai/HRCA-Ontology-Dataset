@@ -10,6 +10,7 @@ from .dataset_generator import (
     OS_BAND,
     PROFILES,
     RANGES,
+    SUPPORT_RANGE,
     TASK_FIELDS,
     band,
 )
@@ -73,7 +74,7 @@ def validate_profile(instance, name):
             continue
         if (
             not task["HumanEligible"]
-            or not 2 <= support <= 4
+            or not SUPPORT_RANGE[0] <= support <= SUPPORT_RANGE[1]
             or [a["AtomicAction"] for a in steps] != ["Approach", "Grasp", "Move"]
         ):
             raise ValueError(f"{key}: invalid assistance sequence")
