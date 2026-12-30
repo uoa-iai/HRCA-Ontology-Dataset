@@ -1,19 +1,18 @@
 # SWRL rules for the BV704 assembly
 
-[HRCA_BV704.ttl](HRCA_BV704.ttl) contains all 37 Semantic Web Rule Language (SWRL) rules. Open the ontology in Protégé to use them. No separate rule import is required.
+[HRCA_BV704.ttl](HRCA_BV704.ttl) contains all 38 Semantic Web Rule Language (SWRL) rules. Open the ontology in Protégé to use them. No separate rule import is required.
 
 The expressions below use the same rule IDs and predicate names as the ontology. Variables begin with `?`. All conditions joined by `^` must hold for the reasoner to infer the conclusion after `->`.
 
 | Rules | Purpose |
 |---|---|
-| R1–R12 | [Human state](#human-state) |
-| R13–R20 | [Task requirements](#task-requirements) |
-| R21–R22 | [Agent capability](#agent-capability) |
-| R23–R25 | [Task eligibility](#task-eligibility) |
-| R26–R36 | [Action templates](#action-templates) |
-| R37 | [Robot assistance](#robot-assistance) |
+| R1–R12 | [Human status reasoning](#human-status-reasoning) |
+| R13–R20 | [Task description reasoning](#task-description-reasoning) |
+| R21–R22 | [Basic capability reasoning](#basic-capability-reasoning) |
+| R23–R25 | [Candidate execution agent reasoning](#candidate-execution-agent-reasoning) |
+| R26–R38 | [Task decomposition and robot assistance action reasoning](#task-decomposition-and-robot-assistance-action-reasoning) |
 
-## Human state
+## Human status reasoning
 
 ### R1 · Posture risk – Safe
 
@@ -59,14 +58,14 @@ Human(?hm) ^ hasFatigueLevel(?hm, Fatigue)
 -> hasFatigueStatus(?hm, DangerStatus)
 ```
 
-### R7 · Human status under dangerous postural risk
+### R7 · Overall human status when posture risk is Danger
 
 ```text
 Human(?hm) ^ hasPostureRiskStatus(?hm, DangerStatus)
 -> hasHumanStatus(?hm, DangerStatus)
 ```
 
-### R8 · Human status under dangerous fatigue
+### R8 · Overall human status when fatigue status is Danger
 
 ```text
 Human(?hm) ^ hasFatigueStatus(?hm, DangerStatus)
@@ -105,7 +104,7 @@ Human(?hm) ^ hasPostureRiskStatus(?hm, SafeStatus)
 -> hasHumanStatus(?hm, SafeStatus)
 ```
 
-## Task requirements
+## Task description reasoning
 
 ### R13 · Identify the task target
 
@@ -166,15 +165,18 @@ Task(?tk) ^ hasTaskKeyAction(?tk, ?ka) ^ hasKeyActionSkill(?ka, ?sk)
 -> requiresTaskSkill(?tk, ?sk)
 ```
 
-## Agent capability
+## Basic capability reasoning
 
 ### R21 · Static capability
+
+The required width must fall within the agent’s handling range, including both limits. In the BV704 case, the range is 0–600 mm for Human1 and 10–85 mm for Robot1.
 
 ```text
 Agent(?ag) ^ Task(?tk) ^ requiresTaskSkill(?tk, ?sk) ^ hasSkill(?ag, ?sk)
 ^ requiresWeight(?tk, ?w) ^ hasMaxPayload(?ag, ?p)
 ^ swrlb:greaterThanOrEqual(?p, ?w) ^ requiresWidth(?tk, ?b)
-^ hasMaxWidth(?ag, ?m) ^ swrlb:greaterThanOrEqual(?m, ?b)
+^ hasMinWidth(?ag, ?mmin) ^ hasMaxWidth(?ag, ?mmax)
+^ swrlb:greaterThanOrEqual(?b, ?mmin) ^ swrlb:lessThanOrEqual(?b, ?mmax)
 -> hasStaticCapability(?ag, ?tk)
 ```
 
@@ -186,7 +188,7 @@ Agent(?ag) ^ Task(?tk) ^ hasTaskTargetComponent(?tk, ?cp)
 -> hasDynamicCapability(?ag, ?tk)
 ```
 
-## Task eligibility
+## Candidate execution agent reasoning
 
 ### R23 · Human task eligibility with safe status
 
@@ -212,7 +214,7 @@ Agent(?ag) ^ Robot(?ag) ^ Task(?tk) ^ hasStaticCapability(?ag, ?tk)
 -> canPerformTask(?ag, ?tk)
 ```
 
-## Action templates
+## Task decomposition and robot assistance action reasoning
 
 ### R26 · Place template
 
@@ -291,18 +293,24 @@ Task(?tk) ^ hasTaskKeyAction(?tk, KA_Weld)
 -> hasActionTemplate(?tk, AAT_Weld)
 ```
 
-## Robot assistance
+### R37 · Apply template
 
-`canPerformAction` identifies actions within the robot’s capability. Use `hasAssistanceOption` to look up the actions configured for a particular task in the BV704 case.
+```text
+Task(?tk) ^ hasTaskKeyAction(?tk, KA_Apply)
+-> hasActionTemplate(?tk, AAT_Apply)
+```
 
-### R37 · Robot capability for an action within a human-executable task
+### R38 · Robot capability for an action within a human-executable task
+
+`canPerformAction` identifies actions within the robot’s capability. For T1 and T5–T14, `hasAssistanceOption` lists Approach, Grasp and Move. R38 also identifies Place as an action the robot can perform for T1, where the robot is eligible to execute the entire task.
 
 ```text
 Human(?hm) ^ Task(?tk) ^ canPerformTask(?hm, ?tk) ^ hasAction(?tk, ?at)
 ^ Action(?at) ^ requiresActionSkill(?at, ?sk) ^ Robot(?rb)
 ^ hasSkill(?rb, ?sk) ^ requiresWeight(?tk, ?w) ^ hasMaxPayload(?rb, ?p)
 ^ swrlb:greaterThanOrEqual(?p, ?w) ^ requiresWidth(?tk, ?b)
-^ hasMaxWidth(?rb, ?m) ^ swrlb:greaterThanOrEqual(?m, ?b)
+^ hasMinWidth(?rb, ?mmin) ^ hasMaxWidth(?rb, ?mmax)
+^ swrlb:greaterThanOrEqual(?b, ?mmin) ^ swrlb:lessThanOrEqual(?b, ?mmax)
 ^ hasDynamicCapability(?rb, ?tk)
 -> canPerformAction(?rb, ?at)
 ```
