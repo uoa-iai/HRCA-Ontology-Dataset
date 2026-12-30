@@ -21,7 +21,7 @@ Six recorded durations fall outside the nominal ranges for Place (2–5 s) and S
 | Place | G5/T18 (5.988), G5/T35 (6.008), G7/T35 (5.672) |
 | Screw | G7/T13 (6.806), G7/T43 (6.628), G7/T47 (6.694) |
 
-`RobotSupportDuration` covers the entire Approach, Grasp and Move sequence (2–4 s). If deducting it from `CycleTime`, exclude the 15 options below to keep human task durations positive. Retain the unassisted tasks.
+`RobotSupportDuration` represents the total duration of the Approach, Grasp and Move actions, with an allowable range of 2–6 s. The individual action durations are recorded in `RobotAtomicActions`. If deducting it from `CycleTime`, exclude the 15 options below to keep human task durations positive. Retain the unassisted tasks.
 
 | Profile | Affected tasks |
 |---|---|
