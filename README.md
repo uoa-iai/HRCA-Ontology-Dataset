@@ -19,4 +19,6 @@ The first command checks all 12 profiles. The second builds a copy in `build/dat
 
 ## BV704 ontology and SWRL rules
 
-Open [HRCA_BV704.ttl](ontology/HRCA_BV704.ttl) in Protégé. The ontology describes 14 physical components and 17 assembly tasks. It includes [37 SWRL rules](ontology/SWRL_Rules.md) for reasoning about human states, task requirements, agent eligibility and robot assistance.
+Open [HRCA_BV704.ttl](ontology/HRCA_BV704.ttl) in Protégé. The ontology describes 14 physical components and 17 assembly tasks. It includes [38 SWRL rules](ontology/SWRL_Rules.md) for reasoning about human states, task requirements, agent eligibility and robot assistance.
+
+For T1 and T5–T14, the full assistance sequence takes 4.00 s. Approach takes 1.50 s, Grasp 1.00 s and Move 1.50 s. For T1, the robot can also execute the entire task directly.
