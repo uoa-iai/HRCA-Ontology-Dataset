@@ -21,7 +21,7 @@ PROFILES = [
     (100, "Shallow-wide", "High", "High", "High", "S3", "E1"),
     (100, "Dense-mesh", "High", "High", "High", "S3", "E3"),
 ]
-SEEDED_IDS = (4, 8, 9)
+RELEASE_SUPPORT_MAX = 4
 DISPLAY = {"Mixed": "Interconnected", "Dense-mesh": "Interconnected"}
 RANGES = {"Place": (2, 5), "Insert": (3, 10), "Screw": (7, 14), "Apply": (3, 7)}
 OS_BAND = {
@@ -186,7 +186,12 @@ def format_profile(instance):
     }
 
 
-def create_profile(i, seed=20260517):
+def create_profile(i, seed=20260517, *, support_max=RELEASE_SUPPORT_MAX):
+    support_min, upper = SUPPORT_RANGE
+    if not support_min <= support_max <= upper:
+        raise ValueError(
+            f"support_max must be between {support_min} and {upper} s."
+        )
     if i not in SEEDED_IDS:
         raise ValueError("This profile uses stored inputs.")
     n, top, cv, flex, assist, stage, event = PROFILES[i - 1]
@@ -227,15 +232,19 @@ def create_profile(i, seed=20260517):
     rng.shuffle(perm)
     both = set(perm[:k])
     h = list(range(n))
-    # Support duration 2--4 s, strictly less than full human duration.
-    candidates = [j for j in h if ds[j] > 2.1]
+    # Leave at least 0.1 s for the human when sampling an assistance option.
+    candidates = [j for j in h if ds[j] > support_min + 0.1]
     rng.shuffle(candidates)
     acount = round(len(h) * {"Low": 0.25, "Medium": 0.5, "High": 0.75}[assist])
     selected = set(candidates[:acount])
     assert len(selected) == acount
     tasks = []
     for j, a in enumerate(actions):
-        d = round(rng.uniform(2, min(4, ds[j] - 0.1)), 4) if j in selected else 0.0
+        d = 0.0
+        if j in selected:
+            d = round(
+                rng.uniform(support_min, min(support_max, ds[j] - 0.1)), 4
+            )
         tasks.append(
             {
                 "ProfileID": f"G{i}",
