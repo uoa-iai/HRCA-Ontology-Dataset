@@ -425,7 +425,7 @@ hrca:Human1 a hrca:Agent, hrca:Human, owl:NamedIndividual ;
     hrca:hasPosture hrca:Posture_Human1 ;
     hrca:hasREBAScore "2"^^xsd:integer ;
     hrca:hasReachableRadius "599"^^xsd:decimal ;
-    hrca:hasSkill hrca:SK_Align, hrca:SK_Apply, hrca:SK_Approach, hrca:SK_Glue, hrca:SK_Grasp, hrca:SK_Hold, hrca:SK_Insert, hrca:SK_Mate, hrca:SK_Measure, hrca:SK_Move, hrca:SK_Place, hrca:SK_Rivet, hrca:SK_Rotate, hrca:SK_Screw, hrca:SK_Slide, hrca:SK_Weld .
+    hrca:hasSkill hrca:SK_Align, hrca:SK_Apply, hrca:SK_Approach, hrca:SK_Glue, hrca:SK_Grasp, hrca:SK_Hold, hrca:SK_Insert, hrca:SK_Mate, hrca:SK_Measure, hrca:SK_Move, hrca:SK_Place, hrca:SK_Rivet, hrca:SK_Screw, hrca:SK_Slide, hrca:SK_Weld .
 
 hrca:Robot1 a hrca:Agent, hrca:Robot, owl:NamedIndividual ;
     rdfs:label "Robot1"@en ;
@@ -943,7 +943,7 @@ hrca:T1 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_On ;
     hrca:hasTaskTimeInterval "6.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_None ;
-    hrca:precedesTask hrca:T15 ;
+    hrca:precedesTask hrca:T5 ;
     hrca:requiresTaskSkill hrca:SK_Place ;
     hrca:requiresWeight "353"^^xsd:decimal ;
     hrca:requiresWidth "38"^^xsd:decimal .
@@ -1060,7 +1060,7 @@ hrca:T7 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_Into ;
     hrca:hasTaskTimeInterval "9.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_Shaft ;
-    hrca:precedesTask hrca:T16 ;
+    hrca:precedesTask hrca:T8, hrca:T10 ;
     hrca:requiresTaskSkill hrca:SK_Insert ;
     hrca:requiresWeight "22.5"^^xsd:decimal ;
     hrca:requiresWidth "25"^^xsd:decimal .
@@ -1080,7 +1080,7 @@ hrca:T8 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_Into ;
     hrca:hasTaskTimeInterval "8.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_Shaft ;
-    hrca:precedesTask hrca:T17, hrca:T9 ;
+    hrca:precedesTask hrca:T9 ;
     hrca:requiresTaskSkill hrca:SK_Insert ;
     hrca:requiresWeight "1.5"^^xsd:decimal ;
     hrca:requiresWidth "23"^^xsd:decimal .
@@ -1100,7 +1100,6 @@ hrca:T9 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_Into ;
     hrca:hasTaskTimeInterval "11.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_Wrench ;
-    hrca:precedesTask hrca:T10 ;
     hrca:requiresTaskSkill hrca:SK_Screw ;
     hrca:requiresWeight "100.5"^^xsd:decimal ;
     hrca:requiresWidth "33.3"^^xsd:decimal .
@@ -1120,10 +1119,11 @@ hrca:T10 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_Into ;
     hrca:hasTaskTimeInterval "6.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_None ;
-    hrca:precedesTask hrca:T11, hrca:T14 ;
+    hrca:precedesTask hrca:T11 ;
     hrca:requiresTaskSkill hrca:SK_Insert ;
     hrca:requiresWeight "3.0"^^xsd:decimal ;
     hrca:requiresWidth "12.5"^^xsd:decimal .
+
 
 hrca:T11 a hrca:Task, owl:NamedIndividual ;
     rdfs:label "T11 / Insert Handle"@en ;
@@ -1217,7 +1217,7 @@ hrca:T15 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_OuterSurface ;
     hrca:hasTaskTimeInterval "7.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_None ;
-    hrca:precedesTask hrca:T5 ;
+    hrca:precedesTask hrca:T2 ;
     hrca:requiresTaskSkill hrca:SK_Apply ;
     hrca:requiresWeight "1.5"^^xsd:decimal ;
     hrca:requiresWidth "23"^^xsd:decimal .
@@ -1236,7 +1236,7 @@ hrca:T16 a hrca:Task, owl:NamedIndividual ;
     hrca:hasTaskTargetRelation hrca:TR_OuterSurface ;
     hrca:hasTaskTimeInterval "7.0"^^xsd:decimal ;
     hrca:hasTaskTool hrca:TL_None ;
-    hrca:precedesTask hrca:T8 ;
+    hrca:precedesTask hrca:T3 ;
     hrca:requiresTaskSkill hrca:SK_Apply ;
     hrca:requiresWeight "1.5"^^xsd:decimal ;
     hrca:requiresWidth "23"^^xsd:decimal .
